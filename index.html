@@ -1,0 +1,2369 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>YEZHIGAO RECORDS® · 椰汁糕唱片有限公司</title>
+    <meta
+      name="description"
+      content="来自冰箱冷藏室第二层的先锋声景——椰汁糕唱片有限公司（YEZHIGAO RECORDS®）官方发行目录、巡演日程与限定周边。"
+    />
+    <meta property="og:title" content="YEZHIGAO RECORDS® · 椰汁糕唱片有限公司" />
+    <meta
+      property="og:description"
+      content="来自冰箱冷藏室第二层的先锋声景——专注冷冻甜品声学二十年。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0B0B" />
+
+    <!-- 可选外网字体（断网或微信内加载超时时自动降级为系统黑体与等宽字体，不影响排版美感） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         YEZHIGAO RECORDS® — SWISS BRUTALISM & RECORD LABEL DESIGN SYSTEM
+         ===================================================================== */
+      :root {
+        --bg-cream: #F5F2EB;
+        --bg-black: #0B0B0B;
+        --surface-cream: #ECE8DD;
+        --surface-dark: #151515;
+        --ink-black: #0B0B0B;
+        --ink-cream: #F5F2EB;
+        --ink-muted-dark: #5A5750;
+        --ink-muted-light: #9E9B93;
+        --accent-lime: #C8FF00;
+        --accent-red: #FF2E00;
+        --border-dark: rgba(11, 11, 11, 0.18);
+        --border-strong-dark: #0B0B0B;
+        --border-light: rgba(245, 242, 235, 0.2);
+
+        --font-display: 'Archivo Black', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Heiti SC', sans-serif;
+        --font-body: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --container-max: 1360px;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        background-color: var(--bg-cream);
+        color: var(--ink-black);
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-body);
+        background-color: var(--bg-cream);
+        color: var(--ink-black);
+        line-height: 1.55;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button, a {
+        color: inherit;
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-lime);
+        outline-offset: 2px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding-left: 28px;
+          padding-right: 28px;
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         1. TOP NAVIGATION BAR (Strict 3-Zone Swiss Grid Header)
+         --------------------------------------------------------------------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 54px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .header-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .header-nav {
+          gap: 28px;
+        }
+      }
+
+      .nav-link {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--ink-cream);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        position: relative;
+        transition: color 160ms var(--ease-out-expo);
+      }
+
+      .nav-link:hover {
+        color: var(--accent-lime);
+      }
+
+      .header-cta {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        padding: 0 12px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 150ms var(--ease-out-expo), background-color 150ms ease;
+      }
+
+      @media (max-width: 480px) {
+        .header-cta {
+          display: none;
+        }
+      }
+
+      .header-cta:hover {
+        background-color: var(--ink-cream);
+      }
+
+      .header-cta:active {
+        transform: scale(0.97);
+      }
+
+      /* ---------------------------------------------------------------------
+         2. INFINITE MARQUEE RIBBON
+         --------------------------------------------------------------------- */
+      .marquee-bar {
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        border-bottom: 1px solid var(--border-strong-dark);
+        overflow: hidden;
+        white-space: nowrap;
+        height: 34px;
+        display: flex;
+        align-items: center;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll 28s linear infinite;
+        will-change: transform;
+      }
+
+      .marquee-bar:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .marquee-item {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding-right: 32px;
+      }
+
+      @keyframes marquee-scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+      /* ---------------------------------------------------------------------
+         3. HERO SECTION (Swiss Grid Split + 4-Cell Metrics Strip)
+         --------------------------------------------------------------------- */
+      .hero-section {
+        background-color: var(--bg-cream);
+        border-bottom: 1px solid var(--border-strong-dark);
+      }
+
+      .hero-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-left: 1px solid var(--border-dark);
+        border-right: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 1024px) {
+        .hero-split {
+          grid-template-columns: 1.35fr 0.65fr;
+        }
+      }
+
+      .hero-primary {
+        padding: 32px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 768px) {
+        .hero-primary {
+          padding: 48px 36px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-primary {
+          border-bottom: none;
+          border-right: 1px solid var(--border-dark);
+        }
+      }
+
+      .hero-kicker-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-dark);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 6.8vw, 5.4rem);
+        line-height: 0.96;
+        letter-spacing: -0.03em;
+        color: var(--ink-black);
+        text-wrap: balance;
+      }
+
+      .hero-title-cn {
+        display: block;
+        margin-top: 12px;
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+      }
+
+      .hero-bottom-row {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 640px) {
+        .hero-bottom-row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .hero-slogan {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+        max-width: 42ch;
+        color: var(--ink-black);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn-brutal {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 12px 20px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+        border: 1px solid var(--border-strong-dark);
+        transition: transform 150ms var(--ease-out-expo), background-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-brutal-primary {
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+      }
+
+      .btn-brutal-primary:hover {
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+      }
+
+      .btn-brutal-secondary {
+        background-color: var(--bg-cream);
+        color: var(--ink-black);
+      }
+
+      .btn-brutal-secondary:hover {
+        background-color: var(--surface-cream);
+      }
+
+      .btn-brutal:active {
+        transform: translateY(1px);
+      }
+
+      /* Hero Right Panel: Vinyl Emblem + Stamp */
+      .hero-aside {
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .aside-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .seal-stamp {
+        border: 1px solid var(--ink-cream);
+        padding: 10px 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.45;
+        letter-spacing: 0.04em;
+      }
+
+      .seal-stamp strong {
+        display: block;
+        color: var(--accent-lime);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+
+      .vinyl-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 0;
+      }
+
+      .vinyl-svg {
+        width: 170px;
+        height: 170px;
+        animation: spin-vinyl 16s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes spin-vinyl {
+        from { transform: rotate(0deg); }
+        to { transform: translateZ(0) rotate(360deg); }
+      }
+
+      .aside-caption {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-light);
+        border-top: 1px solid var(--border-light);
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* Full-width 4-column metrics strip below hero */
+      .hero-metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        border-top: 1px solid var(--border-strong-dark);
+        border-left: 1px solid var(--border-dark);
+        border-right: 1px solid var(--border-dark);
+        background-color: var(--surface-cream);
+      }
+
+      @media (min-width: 768px) {
+        .hero-metrics-strip {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .metric-cell {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-dark);
+        border-right: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 768px) {
+        .metric-cell {
+          border-bottom: none;
+        }
+        .metric-cell:last-child {
+          border-right: none;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .metric-cell:nth-child(2n) {
+          border-right: none;
+        }
+        .metric-cell:nth-child(n+3) {
+          border-bottom: none;
+        }
+      }
+
+      .metric-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-dark);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .metric-value {
+        font-family: var(--font-display);
+        font-size: 20px;
+        line-height: 1.15;
+        color: var(--ink-black);
+      }
+
+      /* ---------------------------------------------------------------------
+         4. SECTION HEADER SYSTEM
+         --------------------------------------------------------------------- */
+      .section-block {
+        padding-top: 56px;
+        padding-bottom: 64px;
+        border-bottom: 1px solid var(--border-strong-dark);
+      }
+
+      @media (min-width: 768px) {
+        .section-block {
+          padding-top: 76px;
+          padding-bottom: 84px;
+        }
+      }
+
+      .section-block--dark {
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+      }
+
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid currentColor;
+      }
+
+      @media (min-width: 768px) {
+        .section-head {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .section-index {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        opacity: 0.7;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3.8vw, 2.85rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      /* ---------------------------------------------------------------------
+         5. CATALOG SECTION (Filter Bar + 3-Column Swiss Album Grid)
+         --------------------------------------------------------------------- */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 8px 14px;
+        min-height: 40px;
+        border: 1px solid var(--border-strong-dark);
+        background-color: transparent;
+        color: var(--ink-black);
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .filter-btn:hover {
+        background-color: var(--surface-cream);
+      }
+
+      .filter-btn.is-active {
+        background-color: var(--bg-black);
+        color: var(--accent-lime);
+      }
+
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 540px) {
+        .catalog-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .catalog-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+      }
+
+      .album-card {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-cream);
+        border: 1px solid var(--border-strong-dark);
+        text-align: left;
+        width: 100%;
+        padding: 0;
+        transition: transform 180ms var(--ease-out-expo);
+      }
+
+      .album-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .album-card:active {
+        transform: scale(0.99);
+      }
+
+      .album-cover-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: var(--bg-black);
+        border-bottom: 1px solid var(--border-strong-dark);
+      }
+
+      .album-cover-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 300ms var(--ease-out-expo);
+      }
+
+      .album-card:hover .album-cover-img {
+        transform: scale(1.03);
+      }
+
+      .album-cover-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-black);
+      }
+
+      .album-card-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+        justify-content: space-between;
+      }
+
+      .album-cat-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-dark);
+      }
+
+      .album-status-tag {
+        color: var(--ink-black);
+        background-color: var(--accent-lime);
+        padding: 2px 6px;
+        font-weight: 700;
+      }
+
+      .album-status-tag--hot {
+        background-color: var(--accent-red);
+        color: var(--ink-cream);
+      }
+
+      .album-title {
+        margin: 0;
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 1.25;
+        color: var(--ink-black);
+      }
+
+      .album-artist {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-muted-dark);
+      }
+
+      .album-meta-line {
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-dark);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-black);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* ---------------------------------------------------------------------
+         6. MANIFESTO SECTION (Dark Swiss Editorial Layout)
+         --------------------------------------------------------------------- */
+      .manifesto-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      @media (min-width: 960px) {
+        .manifesto-grid {
+          grid-template-columns: 0.42fr 0.58fr;
+          gap: 48px;
+        }
+      }
+
+      .manifesto-lead {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2.35rem);
+        line-height: 1.2;
+        color: var(--accent-lime);
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      .manifesto-prose {
+        max-width: 68ch;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--ink-cream);
+      }
+
+      .manifesto-prose p {
+        margin: 0 0 20px 0;
+      }
+
+      .manifesto-prose p:last-child {
+        margin-bottom: 0;
+      }
+
+      .manifesto-footnotes {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-light);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 640px) {
+        .manifesto-footnotes {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         7. WORLD TOUR DATES (Responsive Brutalist List / Table)
+         --------------------------------------------------------------------- */
+      .tour-list {
+        border-top: 1px solid var(--border-strong-dark);
+      }
+
+      .tour-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border-strong-dark);
+        align-items: center;
+      }
+
+      @media (min-width: 768px) {
+        .tour-row {
+          grid-template-columns: 140px 1.2fr 1fr 160px;
+          gap: 20px;
+          padding: 20px 12px;
+        }
+      }
+
+      .tour-date {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .tour-venue {
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .tour-note {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-dark);
+      }
+
+      .tour-action-cell {
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      @media (min-width: 768px) {
+        .tour-action-cell {
+          justify-content: flex-end;
+        }
+      }
+
+      .tour-status-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 14px;
+        min-height: 44px;
+        border: 1px solid var(--border-strong-dark);
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .tour-status-btn--soldout {
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+      }
+
+      .tour-status-btn--cancelled {
+        background-color: var(--accent-red);
+        color: var(--ink-cream);
+        border-color: var(--accent-red);
+      }
+
+      .tour-status-btn--available {
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+      }
+
+      /* ---------------------------------------------------------------------
+         8. MERCHANDISE SECTION
+         --------------------------------------------------------------------- */
+      .merch-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 768px) {
+        .merch-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+      }
+
+      .merch-card {
+        border: 1px solid var(--border-strong-dark);
+        background-color: var(--surface-cream);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .merch-visual {
+        aspect-ratio: 4 / 3;
+        background-color: var(--bg-cream);
+        border-bottom: 1px solid var(--border-strong-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .merch-body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+        justify-content: space-between;
+      }
+
+      .merch-sku {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-dark);
+      }
+
+      .merch-name {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .merch-desc {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-muted-dark);
+      }
+
+      .merch-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-dark);
+      }
+
+      .merch-price {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      /* ---------------------------------------------------------------------
+         9. FOOTER
+         --------------------------------------------------------------------- */
+      .site-footer {
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        padding-top: 48px;
+        padding-bottom: 40px;
+      }
+
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 9.2vw, 7.2rem);
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+        margin: 0 0 28px 0;
+        color: var(--ink-cream);
+        word-break: break-word;
+      }
+
+      .footer-meta {
+        border-top: 1px solid var(--border-light);
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-light);
+      }
+
+      @media (min-width: 768px) {
+        .footer-meta {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         10. ALBUM DETAIL MODAL (Touch-Friendly & High Contrast)
+         --------------------------------------------------------------------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background-color: rgba(11, 11, 11, 0.86);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        overflow-y: auto;
+      }
+
+      .modal-backdrop.is-open {
+        display: flex;
+      }
+
+      .modal-sheet {
+        width: 100%;
+        max-width: 980px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border: 1px solid var(--ink-cream);
+        position: relative;
+        animation: modal-in 200ms var(--ease-out-expo);
+      }
+
+      @keyframes modal-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .modal-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: var(--bg-black);
+        border-bottom: 1px solid var(--border-light);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modal-cat-label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-lime);
+        white-space: nowrap;
+      }
+
+      .modal-nav-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .modal-icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--border-light);
+        color: var(--ink-cream);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .modal-icon-btn:hover {
+        background-color: var(--ink-cream);
+        color: var(--ink-black);
+      }
+
+      .modal-close-btn {
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        border-color: var(--accent-lime);
+        font-weight: 700;
+        font-size: 16px;
+      }
+
+      .modal-body-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 820px) {
+        .modal-body-grid {
+          grid-template-columns: 0.95fr 1.05fr;
+        }
+      }
+
+      .modal-visual-col {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      @media (min-width: 820px) {
+        .modal-visual-col {
+          border-bottom: none;
+          border-right: 1px solid var(--border-light);
+          padding: 24px;
+        }
+      }
+
+      .modal-cover-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border: 1px solid var(--border-light);
+        overflow: hidden;
+        background-color: var(--surface-dark);
+      }
+
+      .modal-cover-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: filter 220ms ease, transform 220ms ease;
+      }
+
+      .modal-cover-frame.is-xray img {
+        filter: grayscale(100%) contrast(175%) invert(100%);
+      }
+
+      .xray-overlay {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 14px;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(200, 255, 0, 0.08) 0px,
+          rgba(200, 255, 0, 0.08) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+        pointer-events: none;
+      }
+
+      .modal-cover-frame.is-xray .xray-overlay {
+        display: flex;
+      }
+
+      .xray-stamp {
+        align-self: flex-start;
+        background-color: var(--accent-red);
+        color: var(--ink-cream);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 8px;
+      }
+
+      .xray-note {
+        background-color: rgba(11, 11, 11, 0.9);
+        border: 1px solid var(--accent-lime);
+        color: var(--accent-lime);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 8px 10px;
+      }
+
+      .modal-visual-tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .modal-tool-btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-cream);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .modal-tool-btn:hover,
+      .modal-tool-btn.is-active {
+        background-color: var(--ink-cream);
+        color: var(--ink-black);
+      }
+
+      .modal-info-col {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      @media (min-width: 820px) {
+        .modal-info-col {
+          padding: 24px 28px;
+        }
+      }
+
+      .modal-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2.15rem);
+        line-height: 1.15;
+        color: var(--ink-cream);
+      }
+
+      .modal-artist {
+        margin: 6px 0 0 0;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--ink-muted-light);
+      }
+
+      .modal-specs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        border-top: 1px solid var(--border-light);
+        border-left: 1px solid var(--border-light);
+      }
+
+      .spec-cell {
+        padding: 10px 12px;
+        border-right: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .spec-label {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-muted-light);
+        display: block;
+      }
+
+      .spec-val {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-cream);
+      }
+
+      .modal-review {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.75;
+        color: #E2DFD6;
+      }
+
+      .play-spoof-btn {
+        width: 100%;
+        min-height: 48px;
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 16px;
+        transition: background-color 150ms ease, transform 120ms ease;
+      }
+
+      .play-spoof-btn:hover {
+        background-color: var(--ink-cream);
+      }
+
+      .play-spoof-btn:active {
+        transform: scale(0.99);
+      }
+
+      .tracklist-title {
+        margin: 0 0 10px 0;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-light);
+        letter-spacing: 0.06em;
+      }
+
+      .tracklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .track-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 13px;
+      }
+
+      .track-name {
+        font-family: var(--font-body);
+        color: var(--ink-cream);
+      }
+
+      .track-num {
+        font-family: var(--font-mono);
+        color: var(--accent-lime);
+        margin-right: 8px;
+        font-size: 12px;
+      }
+
+      .track-dur {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-light);
+        flex-shrink: 0;
+      }
+
+      /* ---------------------------------------------------------------------
+         11. TOAST NOTIFICATION (Terminal / Audio Error Alert)
+         --------------------------------------------------------------------- */
+      .toast-stack {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        width: calc(100% - 28px);
+        max-width: 540px;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .toast-box {
+        pointer-events: auto;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border: 1px solid var(--accent-lime);
+        padding: 14px 16px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 4px 4px 0 var(--accent-red);
+        animation: toast-pop 180ms var(--ease-out-expo);
+      }
+
+      .toast-code {
+        display: inline-block;
+        background-color: var(--accent-red);
+        color: var(--ink-cream);
+        padding: 1px 6px;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+
+      .toast-close {
+        color: var(--ink-muted-light);
+        font-size: 16px;
+        min-width: 32px;
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      @keyframes toast-pop {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Respect Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track,
+        .vinyl-svg {
+          animation: none;
+        }
+        * {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 1. TOP NAVIGATION BAR (3 Zones) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">YZG REC.®</a>
+        <nav class="header-nav" aria-label="主导航">
+          <a href="#catalog" class="nav-link">目录</a>
+          <a href="#manifesto" class="nav-link">宣言</a>
+          <a href="#tour" class="nav-link">巡演</a>
+          <a href="#merch" class="nav-link">周边</a>
+        </nav>
+        <button type="button" class="header-cta" id="random-album-btn">随机抽一张</button>
+      </div>
+    </header>
+
+    <!-- MARQUEE BANNER -->
+    <div class="marquee-bar" aria-label="厂牌滚动公告">
+      <div class="marquee-track">
+        <span class="marquee-item">NOW STREAMING: 椰汁糕 2026 春季限定精选 /// 专注冷冻甜品声学二十年 /// 谨防假冒 /// 冰箱冷藏室第二层直出 /// 群友未经授权全员入驻 ///</span>
+        <span class="marquee-item" aria-hidden="true">NOW STREAMING: 椰汁糕 2026 春季限定精选 /// 专注冷冻甜品声学二十年 /// 谨防假冒 /// 冰箱冷藏室第二层直出 /// 群友未经授权全员入驻 ///</span>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- 2. HERO SECTION -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-split">
+            <div class="hero-primary">
+              <div class="hero-kicker-row">
+                <span>CAT. ARCHIVE 2026 · 独立甜品声学厂牌</span>
+                <span class="tabular-nums">4°C REFRIGERATED MASTERING</span>
+              </div>
+
+              <div>
+                <h1 class="hero-title">
+                  YEZHIGAO RECORDS®
+                  <span class="hero-title-cn">椰汁糕唱片有限公司</span>
+                </h1>
+              </div>
+
+              <div class="hero-bottom-row">
+                <p class="hero-slogan">
+                  来自冰箱冷藏室第二层的先锋声景。将群友的面孔压制成 180g 透明椰奶黑胶，一本正经地记录每一次精神失常。
+                </p>
+                <div class="hero-actions">
+                  <a href="#catalog" class="btn-brutal btn-brutal-primary">浏览发行目录</a>
+                  <button type="button" class="btn-brutal btn-brutal-secondary" id="hero-random-btn">随机盲盒试听</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-aside" aria-label="厂牌印章与黑胶标志">
+              <div class="aside-top">
+                <div class="seal-stamp">
+                  FOUNDED IN FRIDGE
+                  <strong>EST. 1998 / 2026</strong>
+                  SHAXIAN &amp; TRUELOVE DIV.
+                </div>
+                <div class="seal-stamp">
+                  STORAGE TEMP
+                  <strong class="tabular-nums">+04.0 °C</strong>
+                  NO DIRECT SUNLIGHT
+                </div>
+              </div>
+
+              <div class="vinyl-stage">
+                <svg class="vinyl-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="100" cy="100" r="96" stroke="#F5F2EB" stroke-width="2" />
+                  <circle cx="100" cy="100" r="82" stroke="rgba(245,242,235,0.28)" stroke-width="1" />
+                  <circle cx="100" cy="100" r="68" stroke="rgba(245,242,235,0.28)" stroke-width="1" />
+                  <circle cx="100" cy="100" r="54" stroke="rgba(245,242,235,0.28)" stroke-width="1" />
+                  <circle cx="100" cy="100" r="36" fill="#C8FF00" />
+                  <circle cx="100" cy="100" r="7" fill="#0B0B0B" />
+                  <path d="M100 18 A82 82 0 0 1 182 100" stroke="#C8FF00" stroke-width="2.5" />
+                  <text x="100" y="79" text-anchor="middle" fill="#0B0B0B" font-family="monospace" font-size="8" font-weight="700">YZG-2026</text>
+                  <text x="100" y="126" text-anchor="middle" fill="#0B0B0B" font-family="monospace" font-size="8" font-weight="700">33⅓ RPM</text>
+                </svg>
+              </div>
+
+              <div class="aside-caption tabular-nums">
+                <span>PRESSING: 180G COCONUT VINYL</span>
+                <span>SIDE A / B</span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="hero-metrics-strip tabular-nums" aria-label="厂牌统计数据">
+            <div class="metric-cell">
+              <span class="metric-label">CATALOG RELEASES</span>
+              <span class="metric-value" id="metric-album-count">10 张馆藏大碟</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">SWEETNESS INDEX</span>
+              <span class="metric-value">三分糖至双倍炼乳</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">PLAYABLE TRACKS</span>
+              <span class="metric-value">0 首（纯靠脑补）</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">FRIEND CONSENT</span>
+              <span class="metric-value">0% 事先知情</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CATALOG SECTION -->
+      <section id="catalog" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-index tabular-nums">01 / CATALOGUE ARCHIVE</span>
+              <h2 class="section-title">发行目录 · 群友封面档案馆</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="专辑分类筛选">
+              <button type="button" class="filter-btn is-active" data-filter="all">全部发行</button>
+              <button type="button" class="filter-btn" data-filter="pop">流行重录</button>
+              <button type="button" class="filter-btn" data-filter="experimental">黑白实验</button>
+              <button type="button" class="filter-btn" data-filter="special">节日特辑</button>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. MANIFESTO SECTION -->
+      <section id="manifesto" class="section-block section-block--dark">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-index tabular-nums">02 / LABEL MANIFESTO</span>
+              <h2 class="section-title">厂牌宣言 · 冷冻甜品声学论纲</h2>
+            </div>
+          </div>
+
+          <div class="manifesto-grid">
+            <div>
+              <p class="manifesto-lead">
+                一块合格的椰汁糕在凌晨两点从冰箱取出时发出的颤动频率，与后朋克贝斯线的基频高度重合。
+              </p>
+            </div>
+
+            <div class="manifesto-prose">
+              <p>
+                自 1998 年虚构创立以来，椰汁糕唱片有限公司（YEZHIGAO RECORDS®）始终拒绝向流媒体算法与传统审美妥协。我们坚信，当代最具颠覆性的先锋视觉艺术，并不诞生于伦敦或柏林的地下俱乐部，而是潜伏在微信群聊深夜两点的 P 图接龙之中。
+              </p>
+              <p>
+                在每一张重录封面上，主理人叶志豪的面孔以超越性别、时代与重力场的方式，介入了欧美流行音乐史的经典语境。这并非单纯的恶搞，而是一场针对“人像所有权”与“热带甜品凝胶结构”的严肃声学实验——当压缩机在 4°C 恒温下启动嗡鸣，所有高冷的艺术壁垒都在一声清脆的塑料勺碰撞中彻底瓦解。
+              </p>
+
+              <div class="manifesto-footnotes tabular-nums">
+                <div>[注1] 所有母带均在海尔双开门冰箱冷冻室下方完成压制。</div>
+                <div>[注2] 如本人感到被冒犯，厂牌保留把您头像 P 成下一张的权利。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TOUR DATES SECTION -->
+      <section id="tour" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-index tabular-nums">03 / WORLD TOUR 2026</span>
+              <h2 class="section-title">世界巡演日程 · LIVE DATES</h2>
+            </div>
+          </div>
+
+          <div class="tour-list" id="tour-list"></div>
+        </div>
+      </section>
+
+      <!-- 6. MERCHANDISE SECTION -->
+      <section id="merch" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-index tabular-nums">04 / LIMITED MERCHANDISE</span>
+              <h2 class="section-title">限定周边 · PHYSICAL OBJECTS</h2>
+            </div>
+          </div>
+
+          <div class="merch-grid" id="merch-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-logo">YEZHIGAO®</p>
+        <div class="footer-meta tabular-nums">
+          <span>© 2026 YEZHIGAO RECORDS CO., LTD. 保留一切解释权（其实并没有）。</span>
+          <span>WECHAT GROUP EDITION · 切勿在群主睡着后转发</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ALBUM DETAIL MODAL -->
+    <div class="modal-backdrop" id="album-modal" role="dialog" aria-modal="true" aria-labelledby="modal-album-title">
+      <div class="modal-sheet">
+        <div class="modal-topbar">
+          <span class="modal-cat-label tabular-nums" id="modal-cat-no">CAT. NO: YZG-001</span>
+          <div class="modal-nav-group">
+            <button type="button" class="modal-icon-btn" id="modal-prev-btn" aria-label="上一张专辑">← 上一张</button>
+            <button type="button" class="modal-icon-btn" id="modal-next-btn" aria-label="下一张专辑">下一张 →</button>
+            <button type="button" class="modal-icon-btn modal-close-btn" id="modal-close-btn" aria-label="关闭详情页">✕</button>
+          </div>
+        </div>
+
+        <div class="modal-body-grid">
+          <div class="modal-visual-col">
+            <div class="modal-cover-frame" id="modal-cover-frame">
+              <img id="modal-cover-img" src="" alt="" referrerpolicy="no-referrer" />
+              <div class="xray-overlay">
+                <span class="xray-stamp">FACTORY QC // 厂牌卸妆质检模式</span>
+                <span class="xray-note" id="modal-xray-note">人脸融合度 99.8% · 未检测到良心残留</span>
+              </div>
+            </div>
+
+            <div class="modal-visual-tools">
+              <button type="button" class="modal-tool-btn" id="modal-xray-btn">一键卸妆 / 质检</button>
+              <button type="button" class="modal-tool-btn" id="modal-like-btn">
+                应援打Call (<span class="tabular-nums" id="modal-like-count">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-info-col">
+            <div>
+              <h3 class="modal-title" id="modal-album-title"></h3>
+              <p class="modal-artist" id="modal-album-artist"></p>
+            </div>
+
+            <div class="modal-specs tabular-nums" id="modal-specs"></div>
+
+            <p class="modal-review" id="modal-review"></p>
+
+            <button type="button" class="play-spoof-btn" id="modal-play-btn">
+              ▶ 试听 / PLAY (24-BIT 椰奶母带)
+            </button>
+
+            <div>
+              <h4 class="tracklist-title">TRACKLIST / 专辑曲目表</h4>
+              <ol class="tracklist" id="modal-tracklist"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <script>
+      /* =====================================================================
+         【后期换图/维护配置区 —— 改这里就能增删改专辑与照片！】
+         ---------------------------------------------------------------------
+         1. coverImage:
+            在这里把图片路径改成你的照片文件名，例如 './images/1.jpg'。
+            如果路径暂时为空、或者图片文件不存在，网页会自动渲染高级几何 SVG 占位图，
+            绝对不会出现裂图！
+         2. originalImage (可选):
+            如果你想在详情页点击“一键卸妆 / 质检”时切换成朋友原本的正常照片或原版封面，
+            只需把这里填上原图路径（例如 './images/orig_1.jpg'）；留空则会启动 X 光反相质检滤镜。
+         3. category:
+            用于顶部分类筛选：'pop' (流行重录) | 'experimental' (黑白实验) | 'special' (节日特辑)
+         ===================================================================== */
+      const ALBUMS_DATA = [
+        {
+          id: "YZG-001",
+          category: "special",
+          status: "镇店之宝",
+          hot: true,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/1.jpg'
+          coverImage: "/assets/aistudio/mmexport1796698777376_3ec35cca.jpg",
+          originalImage: "",
+          title: "最娇艳的玫瑰 · 叶志豪",
+          artist: "叶志豪 / YE ZHIHAO",
+          sweetness: "全糖加双份椰果",
+          bpm: "118 BPM",
+          format: "180g 橙花透明彩胶",
+          duration: "42:18",
+          xrayNote: "色温偏暖 · 橘色百褶裙与胡茬达成诡异平衡",
+          review:
+            "年度现象级开山巨作。当南洋热浪撞上高冷工业节拍，主理人叶志豪以一朵耳畔橙花完成了对当代审美秩序的温柔爆破。乐评界一致认为：这张封面的杀伤力足以让整个微信群沉默三分钟，随后集体保存为表情包。",
+          tracks: [
+            { title: "01. 晨光里的橙色百褶裙", time: "04:12" },
+            { title: "02. 最娇艳的玫瑰（冷藏室混音版）", time: "05:30" },
+            { title: "03. 眼镜片后的淡淡忧伤", time: "03:48" },
+            { title: "04. 别问，问就是 AI 干的", time: "06:04" }
+          ]
+        },
+        {
+          id: "YZG-002",
+          category: "pop",
+          status: "重录版",
+          hot: false,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/2.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697065925_5709aa34.jpg",
+          originalImage: "",
+          title: "Speak Now (椰汁糕重录版)",
+          artist: "Taylor Ye / 泰勒·叶",
+          sweetness: "七分糖去冰",
+          bpm: "132 BPM",
+          format: "双碟绯红限量黑胶",
+          duration: "51:04",
+          xrayNote: "右眼 Wink 触发群体精神共振 · 露背剪裁符合人体工学",
+          review:
+            "为了夺回在微信群里的表情包版权，叶志豪毅然决定重录整张经典红裙大碟。那一个恰到好处的回眸眨眼，不仅重新定义了乡村流行乐，更让群主连夜修改了群规。",
+          tracks: [
+            { title: "01. 现在就说（群里别潜水）", time: "03:55" },
+            { title: "02. 红色纱裙与平头", time: "04:21" },
+            { title: "03. 眨眼杀（Acoustic 版）", time: "03:19" },
+            { title: "04. 长大后我就成了泰勒", time: "05:12" }
+          ]
+        },
+        {
+          id: "YZG-003",
+          category: "pop",
+          status: "NEW",
+          hot: true,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/3.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697075032_b22776f4.jpg",
+          originalImage: "",
+          title: "THE LIFE OF A SHOWGIRL",
+          artist: "叶志豪 & 冷藏室舞团",
+          sweetness: "冰镇微甜",
+          bpm: "126 BPM",
+          format: "防水透明果冻唱片",
+          duration: "38:45",
+          xrayNote: "翡翠亮片水下折射率 1.48 · 泳池温度 4°C",
+          review:
+            "在零下与零度之间的泳池里漂浮录制。整张专辑充满了水的阻力感、亮片的摩擦声以及一种“既然都已经这样了不如再躺平一点”的绝美松弛感。",
+          tracks: [
+            { title: "01. 泳池里的钻石胸衣", time: "03:40" },
+            { title: "02. 浮力声学第一定律", time: "04:18" },
+            { title: "03. 秀女郎的下午茶（配椰汁糕）", time: "03:52" },
+            { title: "04. 泡太久手指起皱了", time: "04:55" }
+          ]
+        },
+        {
+          id: "YZG-004",
+          category: "pop",
+          status: "热议单曲",
+          hot: false,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/4.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697069747_1733f922.jpg",
+          originalImage: "",
+          title: "MAN'S BEST DESSERT (人类最好的甜品)",
+          artist: "Sabrina Ye / 萨布丽娜·叶",
+          sweetness: "三分糖",
+          bpm: "110 BPM",
+          format: "12寸哑光黑胶",
+          duration: "34:12",
+          xrayNote: "高跟鞋与长发像素拼接精度 99.2% · 警告：勿在吃饭时放大查看",
+          review:
+            "对当代甜宠叙事的辛辣解构。主理人用一种近乎哲学性的俯身姿态探讨了一个终极问题：当夜宵外卖迟迟不来，人类到底能有多卑微。",
+          tracks: [
+            { title: "01. 拆开塑料包装的声音", time: "02:58" },
+            { title: "02. 凌晨两点饿了", time: "03:33" },
+            { title: "03. 谁动了我的最后一块椰汁糕", time: "04:01" },
+            { title: "04. 地板有点凉", time: "03:44" }
+          ]
+        },
+        {
+          id: "YZG-005",
+          category: "experimental",
+          status: "母带归档",
+          hot: false,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/5.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697073250_0c085f36.jpg",
+          originalImage: "",
+          title: "DANGEROUS COCONUT (危险椰奶)",
+          artist: "Ariana Hao / 爱莉安娜·豪",
+          sweetness: "无糖去冰",
+          bpm: "122 BPM",
+          format: "黑白蚀刻单面盘",
+          duration: "44:09",
+          xrayNote: "双耳声场捕捉装置已就位 · 白色长手套抗静电处理",
+          review:
+            "极致黑白光影下的高音实验。那对高达 45 厘米的白色兔耳实际上是定制的高频声波接收器，专门用来捕捉冰箱门没关紧时的微弱漏气声。",
+          tracks: [
+            { title: "01. 危险女人（平头限定版）", time: "03:59" },
+            { title: "02. 白色长手套的静摩擦", time: "04:15" },
+            { title: "03. 兔耳接收到的外星电波", time: "05:02" },
+            { title: "04. 托腮凝视（10 分钟纯静音）", time: "10:00" }
+          ]
+        },
+        {
+          id: "YZG-006",
+          category: "pop",
+          status: "18+ 提示",
+          hot: true,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/6.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697076798_42808014.jpg",
+          originalImage: "",
+          title: "BRITNEY YE (椰汁布兰妮)",
+          artist: "MC 凉粉 feat. 叶志豪",
+          sweetness: "五分糖",
+          bpm: "128 BPM",
+          format: "霓虹粉荧光卡带",
+          duration: "40:26",
+          xrayNote: "Parental Advisory 标签已覆盖 · 霓虹心形灯管功耗 12W",
+          review:
+            "千禧年舞曲灵魂借尸还魂。一头飘逸的金发配合极度冷静的黑框眼镜，产生了某种令人既想蹦迪又想立刻做两套高数题的撕裂感。",
+          tracks: [
+            { title: "01. Work B**ch (去冰版)", time: "04:08" },
+            { title: "02. 霓虹灯下的大波浪", time: "03:45" },
+            { title: "03. 家长指导：切勿空腹收听", time: "03:22" },
+            { title: "04. 午夜沙县的舞池", time: "04:49" }
+          ]
+        },
+        {
+          id: "YZG-007",
+          category: "experimental",
+          status: "先锋实验",
+          hot: false,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/7.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697064086_09d973bc.jpg",
+          originalImage: "",
+          title: "CELLOPHANE REFRIGERATION (保鲜膜声学)",
+          artist: "DJ 椰果",
+          sweetness: "零卡零糖",
+          bpm: "138 BPM",
+          format: "4°C 冷藏实验母带",
+          duration: "49:50",
+          xrayNote: "保鲜膜张力 4.2N · 双重曝光造成轻微精神恍惚",
+          review:
+            "本厂牌最具 Warp Records 质感的一张氛围电子大碟。通过一层紧绷的超市保鲜膜收音，完美还原了食物在冰箱深处等待被临幸时的孤独与克制。",
+          tracks: [
+            { title: "01. 撕开保鲜膜的刹那", time: "06:14" },
+            { title: "02. 玻璃层板上的水珠", time: "07:03" },
+            { title: "03. 隔夜菜的意识流独白", time: "05:41" },
+            { title: "04. 压缩机重启（Dub Mix）", time: "08:22" }
+          ]
+        },
+        {
+          id: "YZG-008",
+          category: "experimental",
+          status: "典藏级",
+          hot: false,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/8.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697067986_65147be0.jpg",
+          originalImage: "",
+          title: "VELVET BAOBAO (丝绒宫廷夜曲)",
+          artist: "Chappell Ye / 教堂椰",
+          sweetness: "八分糖",
+          bpm: "104 BPM",
+          format: "酒红重磅双黑胶",
+          duration: "46:11",
+          xrayNote: "头饰高度超出标准门框 18cm · 进出电梯需低头",
+          review:
+            "中世纪巴洛克教堂音乐与现代小商品批发市场丝绒窗帘的跨时空碰撞。那两缕倔强的鬓角卷发，诉说着一个文艺青年对高贵头饰的执念。",
+          tracks: [
+            { title: "01. 窗帘布改制的高定", time: "04:44" },
+            { title: "02. 小区门卫看不懂的优雅", time: "05:19" },
+            { title: "03. 巴洛克风味的椰汁", time: "04:06" },
+            { title: "04. 摘下头饰脖子终于不酸了", time: "05:50" }
+          ]
+        },
+        {
+          id: "YZG-009",
+          category: "pop",
+          status: "甜度超标",
+          hot: false,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/9.jpg'
+          coverImage: "/assets/aistudio/mmexport1796697078731_c84a7157.jpg",
+          originalImage: "",
+          title: "THE BAKERY (小区烘焙坊实录)",
+          artist: "Melanie Ye / 甜点主理人",
+          sweetness: "双倍炼乳",
+          bpm: "96 BPM",
+          format: "草莓奶油香味黑胶",
+          duration: "31:55",
+          xrayNote: "血糖监测警告 · 纸杯蛋糕裙摆直径 1.4 米",
+          review:
+            "谁能想到一个戴眼镜的理工男，穿进粉色纸杯蛋糕裙里竟毫无违和感？本专辑全程采用打蛋器与烤箱定时器采样，听完之后建议立即刷牙。",
+          tracks: [
+            { title: "01. 烘焙坊里的秘密（其实在摸鱼）", time: "03:18" },
+            { title: "02. 奶油挤太多溢出来了", time: "03:49" },
+            { title: "03. 粉色高跟鞋踩在面粉上", time: "04:02" },
+            { title: "04. 烤箱叮了一声", time: "02:46" }
+          ]
+        },
+        {
+          id: "YZG-010",
+          category: "special",
+          status: "年度合辑",
+          hot: true,
+          // 在这里把图片路径改成你的照片文件名，例如 './images/10.jpg'
+          coverImage: "/assets/aistudio/mmexport1796698082473_1a0f7f00.jpg",
+          originalImage: "",
+          title: "XMAS AT TRUELOVE (真爱餐吧圣诞夜)",
+          artist: "YEZHIGAO ALL-STARS (全员叶志豪)",
+          sweetness: "全员半糖",
+          bpm: "140 BPM",
+          format: "五重分身纪念套装",
+          duration: "59:59",
+          xrayNote: "检测到 5 个独立叶志豪实例同时运行 · 圣诞老人也是他",
+          review:
+            "椰汁糕唱片史诗级年终巨献！从圣诞老人到鹿角侍应生再到圣诞树精灵，整场派对由叶志豪一人分饰五角完成全部合唱、伴舞与拼酒，堪称后现代多重宇宙的群聊巅峰。",
+          tracks: [
+            { title: "01. 我和我自己和我的四个分身", time: "05:12" },
+            { title: "02. 真爱餐吧的圣诞铃声", time: "04:33" },
+            { title: "03. 到底谁来发礼物（我自己发）", time: "04:58" },
+            { title: "04. 散场时五个我一起打车", time: "06:16" }
+          ]
+        }
+      ];
+
+      /* 世界巡演假日程配置 */
+      const TOUR_DATES = [
+        {
+          date: "2026.05.20",
+          venue: "某市 · 楼下沙县小吃 2号桌",
+          note: "拌面配炖罐声学专场 · 不设站票",
+          statusText: "SOLD OUT",
+          statusType: "soldout",
+          toastMsg: "[TICKETS] 2号桌已被叶志豪的四个分身提前占座，请明天再来。"
+        },
+        {
+          date: "2026.06.18",
+          venue: "某小区 · 垃圾分类亭东侧",
+          note: "湿垃圾桶混响实测夜",
+          statusText: "因保安介入取消",
+          statusType: "cancelled",
+          toastMsg: "[CANCELLED] 物业王大爷没收了我们的便携音箱，退票请找群主。"
+        },
+        {
+          date: "2026.07.07",
+          venue: "海尔双开门冰箱 · 冷藏室第二层",
+          note: "4°C 恒温沉浸式静音演出",
+          statusText: "预约抢票",
+          statusType: "available",
+          toastMsg: "[BOOKING] 恭喜！您已成功预约进入冰箱第二层，请自备羽绒服。"
+        },
+        {
+          date: "2026.08.15",
+          venue: "真爱餐吧 · 圣诞树下（反季节场）",
+          note: "ALL-STARS 五胞胎合体献唱",
+          statusText: "VIP 候补",
+          statusType: "available",
+          toastMsg: "[WAITLIST] 需在微信群连续发送 10 条彩虹屁方可进入候补名单。"
+        }
+      ];
+
+      /* 限定周边假商品配置 */
+      const MERCH_ITEMS = [
+        {
+          sku: "MERCH-01 // VINYL",
+          name: "《空气黑胶唱片》12寸纯透明版",
+          desc: "采用 100% 高纯度环境空气压制，真正做到无噪音、无底噪、甚至无物质存在。",
+          price: "¥9,999",
+          btnLabel: "缺货登记",
+          svgType: "vinyl",
+          toastMsg: "[OUT OF STOCK] 空气原料被昨夜的大风吹跑了，暂不补货。"
+        },
+        {
+          sku: "MERCH-02 // ARTIFACT",
+          name: "主理人用过的一次性椰汁糕塑料勺",
+          desc: "保留 2026 年春末最后一口椰奶残留物（已风干），附带毫无意义的真品证书。",
+          price: "¥1,280",
+          btnLabel: "立即抢购 (仅剩1件)",
+          svgType: "spoon",
+          toastMsg: "[CHECKOUT ERROR] 该勺子刚被清洁阿姨顺手收走了，交易终止。"
+        },
+        {
+          sku: "MERCH-03 // PASS",
+          name: "冰箱冷藏室 VIP 镀铬通行证",
+          desc: "凭此证可在任意群友家冰箱优先挑选最中间那块完整的椰汁糕。",
+          price: "¥648",
+          btnLabel: "加入购物袋",
+          svgType: "pass",
+          toastMsg: "[PERMISSION DENIED] 您的群等级未达到“熬夜冠军”，无法购买此通行证。"
+        }
+      ];
+
+      /* 试听按钮点击随机报错文案 */
+      const PLAY_SPOOF_ERRORS = [
+        { code: "ERROR 403", msg: "您的手机扬声器配不上本专辑的 24-bit 椰奶无损音质。" },
+        { code: "PAYWALL", msg: "试听权限不足：请先给群主发 50 元红包解锁（不发也听不到）。" },
+        { code: "TEMP ALERT", msg: "当前环境温度高于 4°C，椰汁糕母带已融化，音频流自动中断。" },
+        { code: "HARDWARE", msg: "未检测到价值 ¥88,888 的纯银冰箱专用音频线，拒绝输出。" },
+        { code: "DRM LOCK", msg: "版权保护：该曲目仅限凌晨两点在厨房偷吃夜宵时由脑内自动播放。" }
+      ];
+
+      /* =====================================================================
+         应用渲染与交互逻辑 (无需修改下方代码)
+         ===================================================================== */
+      (function () {
+        const catalogGrid = document.getElementById("catalog-grid");
+        const tourList = document.getElementById("tour-list");
+        const merchGrid = document.getElementById("merch-grid");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const metricCountEl = document.getElementById("metric-album-count");
+
+        const modalEl = document.getElementById("album-modal");
+        const modalCatNo = document.getElementById("modal-cat-no");
+        const modalCoverFrame = document.getElementById("modal-cover-frame");
+        const modalCoverImg = document.getElementById("modal-cover-img");
+        const modalXrayNote = document.getElementById("modal-xray-note");
+        const modalXrayBtn = document.getElementById("modal-xray-btn");
+        const modalLikeBtn = document.getElementById("modal-like-btn");
+        const modalLikeCount = document.getElementById("modal-like-count");
+        const modalTitle = document.getElementById("modal-album-title");
+        const modalArtist = document.getElementById("modal-album-artist");
+        const modalSpecs = document.getElementById("modal-specs");
+        const modalReview = document.getElementById("modal-review");
+        const modalTracklist = document.getElementById("modal-tracklist");
+        const modalPlayBtn = document.getElementById("modal-play-btn");
+        const modalCloseBtn = document.getElementById("modal-close-btn");
+        const modalPrevBtn = document.getElementById("modal-prev-btn");
+        const modalNextBtn = document.getElementById("modal-next-btn");
+        const toastStack = document.getElementById("toast-stack");
+
+        let currentFilter = "all";
+        let currentAlbumIndex = 0;
+        let isXrayMode = false;
+        let lastErrorIndex = -1;
+
+        const STORAGE_LIKES_KEY = "yzg_records_likes_v1";
+        let likesMap = {};
+        try {
+          likesMap = JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY) || "{}");
+        } catch (e) {
+          likesMap = {};
+        }
+
+        function getLikeCount(albumId, idx) {
+          if (typeof likesMap[albumId] === "number") return likesMap[albumId];
+          return 66 + ((idx * 17) % 120);
+        }
+
+        function buildSvgPlaceholderDataUri(album) {
+          const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+              <rect width="600" height="600" fill="#0B0B0B"/>
+              <rect x="28" y="28" width="544" height="544" fill="none" stroke="#F5F2EB" stroke-width="2"/>
+              <circle cx="300" cy="280" r="150" fill="none" stroke="#C8FF00" stroke-width="3"/>
+              <circle cx="300" cy="280" r="46" fill="#C8FF00"/>
+              <circle cx="300" cy="280" r="10" fill="#0B0B0B"/>
+              <line x1="28" y1="470" x2="572" y2="470" stroke="#F5F2EB" stroke-width="2"/>
+              <text x="48" y="516" fill="#F5F2EB" font-family="monospace" font-size="22" font-weight="bold">${escapeXml(album.id)}</text>
+              <text x="48" y="548" fill="#C8FF00" font-family="sans-serif" font-size="18">${escapeXml(album.title)}</text>
+            </svg>
+          `;
+          return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function escapeXml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function showToast(code, message) {
+          const toast = document.createElement("div");
+          toast.className = "toast-box";
+          toast.innerHTML = `
+            <div>
+              <span class="toast-code">${escapeXml(code)}</span>
+              <span>${escapeXml(message)}</span>
+            </div>
+            <button type="button" class="toast-close" aria-label="关闭提示">✕</button>
+          `;
+          toast.querySelector(".toast-close").addEventListener("click", () => {
+            toast.remove();
+          });
+          toastStack.appendChild(toast);
+
+          while (toastStack.children.length > 3) {
+            toastStack.firstElementChild.remove();
+          }
+
+          setTimeout(() => {
+            if (toast.parentNode) toast.remove();
+          }, 4200);
+        }
+
+        function renderCatalog(filter) {
+          const list = filter === "all"
+            ? ALBUMS_DATA
+            : ALBUMS_DATA.filter((a) => a.category === filter);
+
+          if (metricCountEl) {
+            metricCountEl.textContent = `${ALBUMS_DATA.length} 张馆藏大碟`;
+          }
+
+          catalogGrid.innerHTML = "";
+          list.forEach((album) => {
+            const globalIdx = ALBUMS_DATA.findIndex((x) => x.id === album.id);
+            const fallbackUri = buildSvgPlaceholderDataUri(album);
+            const imgSrc = album.coverImage || fallbackUri;
+
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "album-card";
+            card.setAttribute("aria-label", `查看专辑 ${album.title}`);
+
+            card.innerHTML = `
+              <div class="album-cover-wrap">
+                <img
+                  class="album-cover-img"
+                  src="${escapeXml(imgSrc)}"
+                  alt="${escapeXml(album.title)} - ${escapeXml(album.artist)}"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="album-card-body">
+                <div>
+                  <div class="album-cat-row tabular-nums">
+                    <span>CAT. NO: ${escapeXml(album.id)}</span>
+                    <span class="album-status-tag ${album.hot ? "album-status-tag--hot" : ""}">${escapeXml(album.status)}</span>
+                  </div>
+                  <h3 class="album-title">${escapeXml(album.title)}</h3>
+                  <p class="album-artist">${escapeXml(album.artist)}</p>
+                </div>
+                <div class="album-meta-line tabular-nums">
+                  <span>${escapeXml(album.bpm)} · 甜度: ${escapeXml(album.sweetness)}</span>
+                  <span>查看详情 ↗</span>
+                </div>
+              </div>
+            `;
+
+            const imgEl = card.querySelector("img");
+            imgEl.addEventListener("error", function () {
+              if (this.src !== fallbackUri) {
+                this.src = fallbackUri;
+              }
+            });
+
+            card.addEventListener("click", () => openModal(globalIdx));
+            catalogGrid.appendChild(card);
+          });
+        }
+
+        function renderTour() {
+          tourList.innerHTML = "";
+          TOUR_DATES.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "tour-row";
+            const btnClass =
+              item.statusType === "soldout"
+                ? "tour-status-btn--soldout"
+                : item.statusType === "cancelled"
+                ? "tour-status-btn--cancelled"
+                : "tour-status-btn--available";
+
+            row.innerHTML = `
+              <div class="tour-date tabular-nums">${escapeXml(item.date)}</div>
+              <div class="tour-venue">${escapeXml(item.venue)}</div>
+              <div class="tour-note">${escapeXml(item.note)}</div>
+              <div class="tour-action-cell">
+                <button type="button" class="tour-status-btn ${btnClass}">${escapeXml(item.statusText)}</button>
+              </div>
+            `;
+
+            row.querySelector("button").addEventListener("click", () => {
+              showToast("TOUR DESK", item.toastMsg);
+            });
+            tourList.appendChild(row);
+          });
+        }
+
+        function getMerchSvg(type) {
+          if (type === "vinyl") {
+            return `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" stroke="#0B0B0B" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="60" cy="60" r="34" stroke="#0B0B0B" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="14" stroke="#0B0B0B" stroke-width="2"/>
+              <circle cx="60" cy="60" r="3" fill="#FF2E00"/>
+            </svg>`;
+          }
+          if (type === "spoon") {
+            return `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="60" cy="34" rx="18" ry="24" stroke="#0B0B0B" stroke-width="2.5"/>
+              <line x1="60" y1="58" x2="60" y2="108" stroke="#0B0B0B" stroke-width="3"/>
+              <rect x="48" y="90" width="24" height="14" fill="#C8FF00" stroke="#0B0B0B" stroke-width="1.5"/>
+            </svg>`;
+          }
+          return `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="18" y="30" width="84" height="60" stroke="#0B0B0B" stroke-width="2.5"/>
+            <line x1="18" y1="48" x2="102" y2="48" stroke="#0B0B0B" stroke-width="1.5"/>
+            <rect x="28" y="58" width="26" height="20" fill="#0B0B0B"/>
+            <text x="64" y="72" fill="#0B0B0B" font-family="monospace" font-size="11" font-weight="700">4°C VIP</text>
+          </svg>`;
+        }
+
+        function renderMerch() {
+          merchGrid.innerHTML = "";
+          MERCH_ITEMS.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "merch-card";
+            card.innerHTML = `
+              <div class="merch-visual">${getMerchSvg(item.svgType)}</div>
+              <div class="merch-body">
+                <div>
+                  <span class="merch-sku tabular-nums">${escapeXml(item.sku)}</span>
+                  <h3 class="merch-name">${escapeXml(item.name)}</h3>
+                  <p class="merch-desc">${escapeXml(item.desc)}</p>
+                </div>
+                <div class="merch-footer">
+                  <span class="merch-price tabular-nums">${escapeXml(item.price)}</span>
+                  <button type="button" class="btn-brutal btn-brutal-primary">${escapeXml(item.btnLabel)}</button>
+                </div>
+              </div>
+            `;
+            card.querySelector("button").addEventListener("click", () => {
+              showToast("STOREFRONT", item.toastMsg);
+            });
+            merchGrid.appendChild(card);
+          });
+        }
+
+        function updateModalContent() {
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          if (!album) return;
+
+          isXrayMode = false;
+          modalCoverFrame.classList.remove("is-xray");
+          modalXrayBtn.classList.remove("is-active");
+          modalXrayBtn.textContent = album.originalImage ? "切换原图对照" : "一键卸妆 / 质检";
+
+          const fallbackUri = buildSvgPlaceholderDataUri(album);
+          modalCoverImg.onerror = function () {
+            if (this.src !== fallbackUri) this.src = fallbackUri;
+          };
+          modalCoverImg.src = album.coverImage || fallbackUri;
+          modalCoverImg.alt = `${album.title} - ${album.artist}`;
+
+          modalCatNo.textContent = `CAT. NO: ${album.id} · ${album.status}`;
+          modalXrayNote.textContent = album.xrayNote;
+          modalTitle.textContent = album.title;
+          modalArtist.textContent = album.artist;
+          modalReview.textContent = album.review;
+          modalLikeCount.textContent = String(getLikeCount(album.id, currentAlbumIndex));
+
+          modalSpecs.innerHTML = `
+            <div class="spec-cell">
+              <span class="spec-label">SWEETNESS / 甜度</span>
+              <span class="spec-val">${escapeXml(album.sweetness)}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">TEMPO / 速度</span>
+              <span class="spec-val">${escapeXml(album.bpm)}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">FORMAT / 发行介质</span>
+              <span class="spec-val">${escapeXml(album.format)}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">DURATION / 总时长</span>
+              <span class="spec-val">${escapeXml(album.duration)}</span>
+            </div>
+          `;
+
+          modalTracklist.innerHTML = "";
+          album.tracks.forEach((tr) => {
+            const li = document.createElement("li");
+            li.className = "track-item";
+            const parts = tr.title.split(". ");
+            const numPrefix = parts.length > 1 ? parts[0] + "." : "";
+            const nameOnly = parts.length > 1 ? parts.slice(1).join(". ") : tr.title;
+            li.innerHTML = `
+              <span class="track-name"><span class="track-num tabular-nums">${escapeXml(numPrefix)}</span>${escapeXml(nameOnly)}</span>
+              <span class="track-dur tabular-nums">${escapeXml(tr.time)}</span>
+            `;
+            modalTracklist.appendChild(li);
+          });
+        }
+
+        function openModal(index) {
+          currentAlbumIndex = (index + ALBUMS_DATA.length) % ALBUMS_DATA.length;
+          updateModalContent();
+          modalEl.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+          modalEl.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filterBtns.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            currentFilter = btn.getAttribute("data-filter") || "all";
+            renderCatalog(currentFilter);
+          });
+        });
+
+        modalCloseBtn.addEventListener("click", closeModal);
+        modalEl.addEventListener("click", (e) => {
+          if (e.target === modalEl) closeModal();
+        });
+
+        modalPrevBtn.addEventListener("click", () => {
+          currentAlbumIndex = (currentAlbumIndex - 1 + ALBUMS_DATA.length) % ALBUMS_DATA.length;
+          updateModalContent();
+        });
+
+        modalNextBtn.addEventListener("click", () => {
+          currentAlbumIndex = (currentAlbumIndex + 1) % ALBUMS_DATA.length;
+          updateModalContent();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (!modalEl.classList.contains("is-open")) return;
+          if (e.key === "Escape") closeModal();
+          if (e.key === "ArrowLeft") modalPrevBtn.click();
+          if (e.key === "ArrowRight") modalNextBtn.click();
+        });
+
+        modalXrayBtn.addEventListener("click", () => {
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          isXrayMode = !isXrayMode;
+          if (album.originalImage) {
+            modalCoverImg.src = isXrayMode ? album.originalImage : album.coverImage;
+            modalXrayBtn.classList.toggle("is-active", isXrayMode);
+            modalXrayBtn.textContent = isXrayMode ? "还原恶搞封面" : "切换原图对照";
+          } else {
+            modalCoverFrame.classList.toggle("is-xray", isXrayMode);
+            modalXrayBtn.classList.toggle("is-active", isXrayMode);
+            modalXrayBtn.textContent = isXrayMode ? "关闭质检模式" : "一键卸妆 / 质检";
+            if (isXrayMode) {
+              showToast("QC INSPECT", "已开启厂牌 X-RAY 质检：由于 P 得过于丝滑，暂无法还原原图。");
+            }
+          }
+        });
+
+        modalLikeBtn.addEventListener("click", () => {
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          const nextCount = getLikeCount(album.id, currentAlbumIndex) + 1;
+          likesMap[album.id] = nextCount;
+          modalLikeCount.textContent = String(nextCount);
+          try {
+            localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(likesMap));
+          } catch (e) {}
+          showToast("APPLAUSE +1", `已为《${album.title}》献上今日份椰奶应援！`);
+        });
+
+        modalPlayBtn.addEventListener("click", () => {
+          let nextIdx;
+          do {
+            nextIdx = Math.floor(Math.random() * PLAY_SPOOF_ERRORS.length);
+          } while (nextIdx === lastErrorIndex && PLAY_SPOOF_ERRORS.length > 1);
+          lastErrorIndex = nextIdx;
+          const err = PLAY_SPOOF_ERRORS[nextIdx];
+          showToast(err.code, err.msg);
+        });
+
+        function openRandomAlbum() {
+          const randomIndex = Math.floor(Math.random() * ALBUMS_DATA.length);
+          openModal(randomIndex);
+        }
+
+        document.getElementById("random-album-btn").addEventListener("click", openRandomAlbum);
+        document.getElementById("hero-random-btn").addEventListener("click", openRandomAlbum);
+
+        /* 初始化渲染 */
+        renderCatalog("all");
+        renderTour();
+        renderMerch();
+      })();
+    </script>
+  </body>
+</html>

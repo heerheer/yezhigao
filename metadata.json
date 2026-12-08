@@ -1,0 +1,6 @@
+{
+  "name": "椰汁糕唱片有限公司 | YEZHIGAO RECORDS®",
+  "description": "来自冰箱冷藏室第二层的先锋声景——椰汁糕唱片有限公司（YEZHIGAO RECORDS®）2026官方数字发行目录。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
