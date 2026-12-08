@@ -1273,6 +1273,109 @@
         transform: scale(0.99);
       }
 
+      .modal-action-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 520px) {
+        .modal-action-row {
+          grid-template-columns: 1.35fr 0.65fr;
+        }
+      }
+
+      .share-spoof-btn {
+        width: 100%;
+        min-height: 48px;
+        background-color: transparent;
+        color: var(--ink-cream);
+        border: 1px solid var(--ink-cream);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 14px;
+        transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+      }
+
+      .share-spoof-btn:hover,
+      .share-spoof-btn.is-active {
+        background-color: var(--ink-cream);
+        color: var(--ink-black);
+      }
+
+      .share-spoof-btn:active {
+        transform: scale(0.99);
+      }
+
+      .share-panel {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--accent-lime);
+        background-color: var(--surface-dark);
+      }
+
+      .share-panel.is-open {
+        display: flex;
+      }
+
+      .share-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--accent-lime);
+      }
+
+      .share-copy-box {
+        width: 100%;
+        min-height: 82px;
+        resize: none;
+        padding: 10px;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .share-panel-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .share-copy-btn {
+        min-height: 40px;
+        padding: 8px 14px;
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .share-copy-btn:hover {
+        background-color: var(--ink-cream);
+      }
+
+      .share-hint {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-light);
+      }
+
       .tracklist-title {
         margin: 0 0 10px 0;
         font-family: var(--font-mono);
@@ -1480,7 +1583,7 @@
           <div class="hero-metrics-strip tabular-nums" aria-label="厂牌统计数据">
             <div class="metric-cell">
               <span class="metric-label">CATALOG RELEASES</span>
-              <span class="metric-value" id="metric-album-count">23 张馆藏大碟</span>
+              <span class="metric-value" id="metric-album-count">24 张馆藏大碟</span>
             </div>
             <div class="metric-cell">
               <span class="metric-label">SWEETNESS INDEX</span>
@@ -1633,9 +1736,31 @@
 
             <p class="modal-review" id="modal-review"></p>
 
-            <button type="button" class="play-spoof-btn" id="modal-play-btn">
-              ▶ 试听 / PLAY (24-BIT 椰奶母带)
-            </button>
+            <div class="modal-action-row">
+              <button type="button" class="play-spoof-btn" id="modal-play-btn">
+                ▶ 试听 / PLAY (24-BIT 椰奶母带)
+              </button>
+              <button type="button" class="share-spoof-btn" id="modal-share-btn">
+                ↗ 分享专辑
+              </button>
+            </div>
+
+            <div class="share-panel" id="modal-share-panel">
+              <div class="share-panel-head">
+                <span>SHARE COPY / 微信群快捷分享文案</span>
+                <span id="modal-share-status">已生成直达链接</span>
+              </div>
+              <textarea
+                class="share-copy-box"
+                id="modal-share-textarea"
+                readonly
+                aria-label="分享文案与直达链接"
+              ></textarea>
+              <div class="share-panel-actions">
+                <span class="share-hint">好友点开链接即可直接打开本专辑</span>
+                <button type="button" class="share-copy-btn" id="modal-share-copy-btn">再次复制文案</button>
+              </div>
+            </div>
 
             <div>
               <h4 class="tracklist-title">TRACKLIST / 专辑曲目表</h4>
@@ -2209,6 +2334,30 @@
             { title: "01. 阿帕次阿帕次（椰汁糕公寓版）", time: "02:50" },
             { title: "02. 火星哥打鼓伴奏（楼下保安投诉版）", time: "02:50" }
           ]
+        },
+        {
+          id: "YZG-024",
+          category: "special",
+          status: "热带神曲",
+          hot: true,
+          // 原曲/致敬：Nayina (那艺娜) - 《橘子酸》
+          coverImage: "/assets/aistudio/Weixin_Image_20261208154428_56095_23_d0f3a283.png",
+          originalImage: "",
+          title: "椰子甜 (Sweet Coconut)",
+          artist: "Nayina Ye / 那艺娜·叶 (原版: Nayina《橘子酸》)",
+          sweetness: "热带鲜椰十分糖",
+          bpm: "135 BPM",
+          format: "180g 鲜榨椰奶橙透明胶",
+          duration: "28:18",
+          xrayNote: "两颗对半切开的大椰子对称悬浮 · 橙色泡面头搭配蓬蓬纱裙杀伤力满分",
+          review:
+            "恶搞致敬华语顶流抽象天后 Nayina（那艺娜）经典代表作《橘子酸》！主理人顶着一头亮橙色大波浪假发与橙黄蓬蓬纱裙，现身椰林海风木屋前歪头甜笑，在超大复古字“Sweet Coconut”的加持下，完成了一场从“酸橘子”到“甜椰子”的世纪风味反转。",
+          tracks: [
+            { title: "01. 椰子甜（比橘子酸更上头版）", time: "03:18" },
+            { title: "02. 谁在海边摇椰子树", time: "03:42" },
+            { title: "03. 爱如椰汁流进冰箱", time: "04:05" },
+            { title: "04. 俄罗斯娜娜特供版（Remix）", time: "03:51" }
+          ]
         }
       ];
 
@@ -2312,6 +2461,11 @@
         const modalReview = document.getElementById("modal-review");
         const modalTracklist = document.getElementById("modal-tracklist");
         const modalPlayBtn = document.getElementById("modal-play-btn");
+        const modalShareBtn = document.getElementById("modal-share-btn");
+        const modalSharePanel = document.getElementById("modal-share-panel");
+        const modalShareTextarea = document.getElementById("modal-share-textarea");
+        const modalShareCopyBtn = document.getElementById("modal-share-copy-btn");
+        const modalShareStatus = document.getElementById("modal-share-status");
         const modalCloseBtn = document.getElementById("modal-close-btn");
         const modalPrevBtn = document.getElementById("modal-prev-btn");
         const modalNextBtn = document.getElementById("modal-next-btn");
@@ -2519,6 +2673,59 @@
           });
         }
 
+        function buildShareUrl(albumId) {
+          try {
+            const url = new URL(window.location.href);
+            url.hash = "";
+            url.searchParams.set("album", albumId);
+            return url.toString();
+          } catch (e) {
+            return `${window.location.origin}${window.location.pathname}?album=${encodeURIComponent(albumId)}`;
+          }
+        }
+
+        function buildShareCopy(album) {
+          const shareUrl = buildShareUrl(album.id);
+          return `你的好友在椰汁糕唱片有限公司分享给你一首新专辑《${album.title}》 ${shareUrl} 快来查看详情吧！`;
+        }
+
+        function syncUrlWithAlbum(albumId) {
+          try {
+            const url = new URL(window.location.href);
+            if (albumId) {
+              url.searchParams.set("album", albumId);
+            } else {
+              url.searchParams.delete("album");
+              if (url.hash && url.hash.toLowerCase().startsWith("#album=")) {
+                url.hash = "";
+              }
+            }
+            window.history.replaceState(null, "", url.toString());
+          } catch (e) {}
+        }
+
+        async function copyTextToClipboard(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch (e) {}
+          }
+          try {
+            const prevReadOnly = modalShareTextarea.readOnly;
+            modalShareTextarea.readOnly = false;
+            modalShareTextarea.value = text;
+            modalShareTextarea.focus();
+            modalShareTextarea.select();
+            modalShareTextarea.setSelectionRange(0, text.length);
+            const ok = document.execCommand("copy");
+            modalShareTextarea.readOnly = prevReadOnly;
+            return ok;
+          } catch (e) {
+            return false;
+          }
+        }
+
         function updateModalContent() {
           const album = ALBUMS_DATA[currentAlbumIndex];
           if (!album) return;
@@ -2527,6 +2734,10 @@
           modalCoverFrame.classList.remove("is-xray");
           modalXrayBtn.classList.remove("is-active");
           modalXrayBtn.textContent = album.originalImage ? "切换原图对照" : "一键卸妆 / 质检";
+          modalSharePanel.classList.remove("is-open");
+          modalShareBtn.classList.remove("is-active");
+          modalShareTextarea.value = buildShareCopy(album);
+          modalShareStatus.textContent = "已生成直达链接";
 
           const fallbackUri = buildSvgPlaceholderDataUri(album);
           modalCoverImg.onerror = function () {
@@ -2579,6 +2790,8 @@
         function openModal(index) {
           currentAlbumIndex = (index + ALBUMS_DATA.length) % ALBUMS_DATA.length;
           updateModalContent();
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          if (album) syncUrlWithAlbum(album.id);
           modalEl.classList.add("is-open");
           document.body.style.overflow = "hidden";
         }
@@ -2586,6 +2799,7 @@
         function closeModal() {
           modalEl.classList.remove("is-open");
           document.body.style.overflow = "";
+          syncUrlWithAlbum(null);
         }
 
         filterBtns.forEach((btn) => {
@@ -2605,11 +2819,15 @@
         modalPrevBtn.addEventListener("click", () => {
           currentAlbumIndex = (currentAlbumIndex - 1 + ALBUMS_DATA.length) % ALBUMS_DATA.length;
           updateModalContent();
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          if (album) syncUrlWithAlbum(album.id);
         });
 
         modalNextBtn.addEventListener("click", () => {
           currentAlbumIndex = (currentAlbumIndex + 1) % ALBUMS_DATA.length;
           updateModalContent();
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          if (album) syncUrlWithAlbum(album.id);
         });
 
         document.addEventListener("keydown", (e) => {
@@ -2657,18 +2875,63 @@
           showToast(err.code, err.msg);
         });
 
+        async function triggerShareCopy() {
+          const album = ALBUMS_DATA[currentAlbumIndex];
+          if (!album) return;
+          const shareText = buildShareCopy(album);
+          modalShareTextarea.value = shareText;
+          modalSharePanel.classList.add("is-open");
+          modalShareBtn.classList.add("is-active");
+          const copied = await copyTextToClipboard(shareText);
+          if (copied) {
+            modalShareStatus.textContent = "已复制到剪贴板";
+            showToast("SHARE READY", "分享文案与直达链接已复制，快去微信群粘贴发车！");
+          } else {
+            modalShareStatus.textContent = "请长按下方文案复制";
+            showToast("SHARE LINK", "已生成分享文案，长按下方文本框即可全选复制。");
+          }
+        }
+
+        modalShareBtn.addEventListener("click", triggerShareCopy);
+        modalShareCopyBtn.addEventListener("click", triggerShareCopy);
+        modalShareTextarea.addEventListener("click", function () {
+          this.select();
+        });
+
         function openRandomAlbum() {
           const randomIndex = Math.floor(Math.random() * ALBUMS_DATA.length);
           openModal(randomIndex);
         }
 
+        function openAlbumFromUrl() {
+          let targetId = "";
+          try {
+            const params = new URLSearchParams(window.location.search);
+            targetId = params.get("album") || "";
+            if (!targetId && window.location.hash) {
+              const hashMatch = window.location.hash.match(/album=([^&]+)/i);
+              if (hashMatch) targetId = decodeURIComponent(hashMatch[1]);
+            }
+          } catch (e) {}
+          if (!targetId) return;
+          const idx = ALBUMS_DATA.findIndex(
+            (item) => item.id.toLowerCase() === targetId.trim().toLowerCase()
+          );
+          if (idx !== -1) {
+            openModal(idx);
+          }
+        }
+
         document.getElementById("random-album-btn").addEventListener("click", openRandomAlbum);
         document.getElementById("hero-random-btn").addEventListener("click", openRandomAlbum);
+        window.addEventListener("popstate", openAlbumFromUrl);
+        window.addEventListener("hashchange", openAlbumFromUrl);
 
         /* 初始化渲染 */
         renderCatalog("all");
         renderTour();
         renderMerch();
+        openAlbumFromUrl();
       })();
     </script>
   </body>
