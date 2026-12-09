@@ -1479,6 +1479,51 @@
         to { opacity: 1; transform: translateY(0); }
       }
 
+      /* Poster Lightbox Modal */
+      .poster-sheet {
+        width: 100%;
+        max-width: 640px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border: 1px solid var(--ink-cream);
+        position: relative;
+        animation: modal-in 200ms var(--ease-out-expo);
+      }
+
+      .poster-body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .poster-img-wrap {
+        border: 1px solid var(--border-light);
+        background-color: var(--surface-dark);
+      }
+
+      .poster-img-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .poster-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .poster-caption {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-light);
+      }
+
       /* Respect Reduced Motion */
       @media (prefers-reduced-motion: reduce) {
         .marquee-track,
@@ -1766,6 +1811,27 @@
               <h4 class="tracklist-title">TRACKLIST / 专辑曲目表</h4>
               <ol class="tracklist" id="modal-tracklist"></ol>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOUR POSTER LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
+      <div class="poster-sheet">
+        <div class="modal-topbar">
+          <span class="modal-cat-label tabular-nums" id="poster-modal-title">TOUR POSTER // 官方巡演海报</span>
+          <button type="button" class="modal-icon-btn modal-close-btn" id="poster-close-btn" aria-label="关闭海报">✕</button>
+        </div>
+        <div class="poster-body">
+          <div class="poster-img-wrap">
+            <img id="poster-modal-img" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="poster-footer">
+            <span class="poster-caption" id="poster-modal-caption"></span>
+            <button type="button" class="btn-brutal btn-brutal-primary" id="poster-book-btn" style="border-color: var(--accent-lime); background-color: var(--accent-lime); color: var(--ink-black);">
+              立即预约抢座
+            </button>
           </div>
         </div>
       </div>
@@ -2405,19 +2471,29 @@
         },
         {
           date: "2026.07.07",
-          venue: "海尔双开门冰箱 · 冷藏室第二层",
-          note: "4°C 恒温沉浸式静音演出",
-          statusText: "预约抢票",
-          statusType: "available",
-          toastMsg: "[BOOKING] 恭喜！您已成功预约进入冰箱第二层，请自备羽绒服。"
+          venue: "王者🍵话会",
+          note: "你上分吗？上分就吃椰汁糕！",
+          statusText: "SOLD OUT",
+          statusType: "soldout",
+          toastMsg: "[SOLD OUT] 五排车队已满员，想上分请先交两盒椰汁糕排队等位。"
         },
         {
-          date: "2026.08.15",
-          venue: "真爱餐吧 · 圣诞树下（反季节场）",
-          note: "ALL-STARS 五胞胎合体献唱",
-          statusText: "VIP 候补",
+          date: "2026.12.09",
+          venue: "2026 巡回演唱会 · 温州站",
+          note: "叶妹妹 2.0 · 叶志豪 2026 巡回演唱会 12/9—12/10",
+          statusText: "预约开启",
           statusType: "available",
-          toastMsg: "[WAITLIST] 需在微信群连续发送 10 条彩虹屁方可进入候补名单。"
+          posterImage: "/assets/aistudio/8b1046475804ce005ab7b60e1b00356b_9ea26683.png",
+          posterCaption: "QQ音乐 · 鹅票票联合呈现｜温州站 12/9—12/10 预约开启",
+          toastMsg: "[TOUR BOOKING] 温州站《叶妹妹 2.0》已登记您的预约，请自备荧光棒与椰汁糕！"
+        },
+        {
+          date: "2027.01.04",
+          venue: "椰汁糕 x 小马驹庆生专场",
+          note: "是宿敌还是死对头还是难舍难分?",
+          statusText: "VIP票热售中",
+          statusType: "available",
+          toastMsg: "[VIP TICKETS] 庆生专场 VIP 席位火热抢购中！前排赠送双人份寿桃味椰汁糕。"
         }
       ];
 
@@ -2493,6 +2569,12 @@
         const modalCloseBtn = document.getElementById("modal-close-btn");
         const modalPrevBtn = document.getElementById("modal-prev-btn");
         const modalNextBtn = document.getElementById("modal-next-btn");
+        const posterModalEl = document.getElementById("poster-modal");
+        const posterModalTitle = document.getElementById("poster-modal-title");
+        const posterModalImg = document.getElementById("poster-modal-img");
+        const posterModalCaption = document.getElementById("poster-modal-caption");
+        const posterCloseBtn = document.getElementById("poster-close-btn");
+        const posterBookBtn = document.getElementById("poster-book-btn");
         const toastStack = document.getElementById("toast-stack");
 
         let currentFilter = "all";
@@ -2619,6 +2701,33 @@
           });
         }
 
+        let activePosterToast = "";
+
+        function openPosterModal(item) {
+          posterModalTitle.textContent = `${item.date} // ${item.venue}`;
+          posterModalImg.src = item.posterImage;
+          posterModalImg.alt = item.venue;
+          posterModalCaption.textContent = item.posterCaption || item.note;
+          activePosterToast = item.toastMsg;
+          posterModalEl.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closePosterModal() {
+          posterModalEl.classList.remove("is-open");
+          if (!modalEl.classList.contains("is-open")) {
+            document.body.style.overflow = "";
+          }
+        }
+
+        posterCloseBtn.addEventListener("click", closePosterModal);
+        posterModalEl.addEventListener("click", (e) => {
+          if (e.target === posterModalEl) closePosterModal();
+        });
+        posterBookBtn.addEventListener("click", () => {
+          showToast("TOUR BOOKING", activePosterToast || "预约登记成功！");
+        });
+
         function renderTour() {
           tourList.innerHTML = "";
           TOUR_DATES.forEach((item) => {
@@ -2641,7 +2750,11 @@
             `;
 
             row.querySelector("button").addEventListener("click", () => {
-              showToast("TOUR DESK", item.toastMsg);
+              if (item.posterImage) {
+                openPosterModal(item);
+              } else {
+                showToast("TOUR DESK", item.toastMsg);
+              }
             });
             tourList.appendChild(row);
           });
@@ -2855,6 +2968,10 @@
         });
 
         document.addEventListener("keydown", (e) => {
+          if (posterModalEl.classList.contains("is-open")) {
+            if (e.key === "Escape") closePosterModal();
+            return;
+          }
           if (!modalEl.classList.contains("is-open")) return;
           if (e.key === "Escape") closeModal();
           if (e.key === "ArrowLeft") modalPrevBtn.click();
