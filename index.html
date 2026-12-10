@@ -1825,6 +1825,474 @@
           transition-duration: 0.01ms !important;
         }
       }
+
+      /* ---------------------------------------------------------------------
+         12. /2026 ANNUAL WRAPPED ROUTE (Spotify Wrapped Editorial Story)
+         --------------------------------------------------------------------- */
+      body.is-wrapped-route {
+        overflow: hidden;
+      }
+
+      .nav-link--wrapped {
+        color: var(--accent-lime);
+        font-weight: 700;
+      }
+
+      .wrapped-view {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        transition: background-color 280ms ease, color 280ms ease;
+      }
+
+      .wrapped-view.is-active {
+        display: flex;
+      }
+
+      .wrapped-view[data-theme="intro"] {
+        background-color: #0B0B0B;
+        color: #F5F2EB;
+        --w-accent: #C8FF00;
+        --w-muted: #A9A59B;
+        --w-border: rgba(245, 242, 235, 0.22);
+        --w-card: #151515;
+        --w-pill-bg: #C8FF00;
+        --w-pill-fg: #0B0B0B;
+      }
+
+      .wrapped-view[data-theme="lime"] {
+        background-color: #C8FF00;
+        color: #0B0B0B;
+        --w-accent: #0B0B0B;
+        --w-muted: rgba(11, 11, 11, 0.72);
+        --w-border: rgba(11, 11, 11, 0.28);
+        --w-card: #F5F2EB;
+        --w-pill-bg: #0B0B0B;
+        --w-pill-fg: #C8FF00;
+      }
+
+      .wrapped-view[data-theme="cream"] {
+        background-color: #F5F2EB;
+        color: #0B0B0B;
+        --w-accent: #FF2E00;
+        --w-muted: #5A5750;
+        --w-border: rgba(11, 11, 11, 0.25);
+        --w-card: #ECE8DD;
+        --w-pill-bg: #FF2E00;
+        --w-pill-fg: #F5F2EB;
+      }
+
+      .wrapped-view[data-theme="cobalt"] {
+        background-color: #1026B8;
+        color: #F5F2EB;
+        --w-accent: #C8FF00;
+        --w-muted: rgba(245, 242, 235, 0.78);
+        --w-border: rgba(245, 242, 235, 0.28);
+        --w-card: #091778;
+        --w-pill-bg: #C8FF00;
+        --w-pill-fg: #0B0B0B;
+      }
+
+      .wrapped-view[data-theme="red"] {
+        background-color: #FF2E00;
+        color: #F5F2EB;
+        --w-accent: #0B0B0B;
+        --w-muted: rgba(245, 242, 235, 0.85);
+        --w-border: rgba(245, 242, 235, 0.34);
+        --w-card: #0B0B0B;
+        --w-pill-bg: #0B0B0B;
+        --w-pill-fg: #F5F2EB;
+      }
+
+      .wrapped-view[data-theme="finale"] {
+        background-color: #0B0B0B;
+        color: #F5F2EB;
+        --w-accent: #C8FF00;
+        --w-muted: #A9A59B;
+        --w-border: rgba(245, 242, 235, 0.24);
+        --w-card: #151515;
+        --w-pill-bg: #C8FF00;
+        --w-pill-fg: #0B0B0B;
+      }
+
+      .wrapped-chrome-top {
+        flex-shrink: 0;
+        padding: 12px 16px 10px;
+        border-bottom: 1px solid var(--w-border);
+      }
+
+      @media (min-width: 768px) {
+        .wrapped-chrome-top {
+          padding: 14px 28px 12px;
+        }
+      }
+
+      .wrapped-progress {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-bottom: 12px;
+        max-width: 780px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .wrapped-seg {
+        height: 4px;
+        background-color: var(--w-border);
+        overflow: hidden;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+      }
+
+      .wrapped-seg-fill {
+        display: block;
+        width: 0%;
+        height: 100%;
+        background-color: var(--w-accent);
+        transition: width 240ms var(--ease-out-expo);
+      }
+
+      .wrapped-seg.is-done .wrapped-seg-fill,
+      .wrapped-seg.is-active .wrapped-seg-fill {
+        width: 100%;
+      }
+
+      .wrapped-topbar {
+        max-width: 780px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .wrapped-brand-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .wrapped-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .wrapped-top-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 12px;
+        min-height: 36px;
+        border: 1px solid currentColor;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: opacity 140ms ease;
+      }
+
+      .wrapped-top-btn:hover {
+        opacity: 0.78;
+      }
+
+      .wrapped-stage {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+        position: relative;
+      }
+
+      @media (min-width: 768px) {
+        .wrapped-stage {
+          padding: 28px;
+        }
+      }
+
+      .wrapped-slide-card {
+        width: 100%;
+        max-width: 680px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        animation: wrapped-pop 280ms var(--ease-out-expo);
+      }
+
+      @keyframes wrapped-pop {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .wrapped-kicker {
+        display: inline-block;
+        align-self: flex-start;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        background-color: var(--w-pill-bg);
+        color: var(--w-pill-fg);
+      }
+
+      .wrapped-headline {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 6.2vw, 3.3rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+
+      .wrapped-big-num {
+        font-family: var(--font-display);
+        font-size: clamp(3.6rem, 17vw, 7.6rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .wrapped-big-unit {
+        font-family: var(--font-body);
+        font-size: clamp(1.25rem, 4vw, 2rem);
+        font-weight: 700;
+        margin-left: 8px;
+      }
+
+      .wrapped-subtext {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--w-muted);
+        max-width: 48ch;
+      }
+
+      .wrapped-album-feature {
+        display: grid;
+        grid-template-columns: 1fr;
+        border: 1px solid currentColor;
+        background-color: var(--w-card);
+        color: inherit;
+      }
+
+      .wrapped-view[data-theme="lime"] .wrapped-album-feature,
+      .wrapped-view[data-theme="red"] .wrapped-album-feature {
+        color: #F5F2EB;
+        border-color: #0B0B0B;
+      }
+
+      .wrapped-view[data-theme="lime"] .wrapped-album-feature {
+        color: #0B0B0B;
+      }
+
+      @media (min-width: 560px) {
+        .wrapped-album-feature {
+          grid-template-columns: 220px 1fr;
+        }
+      }
+
+      .wrapped-feature-cover {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: #0B0B0B;
+        border-bottom: 1px solid var(--w-border);
+      }
+
+      @media (min-width: 560px) {
+        .wrapped-feature-cover {
+          border-bottom: none;
+          border-right: 1px solid var(--w-border);
+        }
+      }
+
+      .wrapped-feature-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .wrapped-feature-info {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .wrapped-feature-title {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: clamp(1.2rem, 3vw, 1.55rem);
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .wrapped-feature-artist {
+        margin: 4px 0 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        opacity: 0.78;
+      }
+
+      .wrapped-stat-chip {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        padding-top: 12px;
+        border-top: 1px solid var(--w-border);
+      }
+
+      .wrapped-aoty-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .wrapped-aoty-visual {
+        position: relative;
+        width: min(260px, 68vw);
+        aspect-ratio: 1 / 1;
+        border: 2px solid #C8FF00;
+        background-color: #151515;
+        overflow: hidden;
+      }
+
+      .wrapped-aoty-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .wrapped-poster-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .wrapped-poster-frame {
+        width: 100%;
+        max-width: 340px;
+        border: 1px solid #C8FF00;
+        background-color: #151515;
+        padding: 6px;
+      }
+
+      .wrapped-poster-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        -webkit-touch-callout: default;
+        user-select: auto;
+      }
+
+      .wrapped-poster-hint {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: #C8FF00;
+      }
+
+      .wrapped-poster-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .wrapped-action-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid currentColor;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .wrapped-action-btn--primary {
+        background-color: var(--w-pill-bg);
+        color: var(--w-pill-fg);
+        border-color: var(--w-pill-bg);
+      }
+
+      .wrapped-chrome-bottom {
+        flex-shrink: 0;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--w-border);
+      }
+
+      @media (min-width: 768px) {
+        .wrapped-chrome-bottom {
+          padding: 14px 28px;
+        }
+      }
+
+      .wrapped-nav-bar {
+        max-width: 780px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .wrapped-nav-btn {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 8px 16px;
+        border: 1px solid currentColor;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+
+      .wrapped-nav-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .wrapped-nav-btn--next {
+        background-color: var(--w-pill-bg);
+        color: var(--w-pill-fg);
+        border-color: var(--w-pill-bg);
+      }
+
+      .wrapped-page-counter {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+      }
     </style>
   </head>
 
@@ -1834,6 +2302,7 @@
       <div class="container header-inner">
         <a href="#top" class="brand-wordmark">YZG REC.®</a>
         <nav class="header-nav" aria-label="主导航">
+          <a href="/2026" class="nav-link nav-link--wrapped" data-wrapped-link>2026总结</a>
           <a href="#new-arrivals" class="nav-link">上新</a>
           <a href="#catalog" class="nav-link">目录</a>
           <a href="#manifesto" class="nav-link">宣言</a>
@@ -1927,6 +2396,7 @@
                 <div class="hero-actions">
                   <a href="#catalog" class="btn-brutal btn-brutal-primary">浏览发行目录</a>
                   <button type="button" class="btn-brutal btn-brutal-secondary" id="hero-random-btn">随机盲盒试听</button>
+                  <a href="/2026" class="btn-brutal btn-brutal-secondary" data-wrapped-link>2026 年度总结 ↗</a>
                 </div>
               </div>
             </div>
@@ -2177,6 +2647,35 @@
         </div>
       </div>
     </div>
+
+    <!-- /2026 ANNUAL WRAPPED FULLSCREEN VIEW -->
+    <section
+      id="wrapped-2026-view"
+      class="wrapped-view"
+      data-theme="intro"
+      aria-label="2026 年度椰汁糕总结"
+      aria-hidden="true"
+    >
+      <div class="wrapped-chrome-top">
+        <div class="wrapped-progress" id="wrapped-progress" role="tablist" aria-label="年度总结进度"></div>
+        <div class="wrapped-topbar">
+          <span class="wrapped-brand-tag tabular-nums">YEZHIGAO RECORDS® // 2026 WRAPPED</span>
+          <div class="wrapped-top-actions">
+            <button type="button" class="wrapped-top-btn" id="wrapped-exit-btn">返回主站</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrapped-stage" id="wrapped-stage"></div>
+
+      <div class="wrapped-chrome-bottom">
+        <div class="wrapped-nav-bar">
+          <button type="button" class="wrapped-nav-btn" id="wrapped-prev-btn">← 上一页</button>
+          <span class="wrapped-page-counter tabular-nums" id="wrapped-page-counter">01 / 07</span>
+          <button type="button" class="wrapped-nav-btn wrapped-nav-btn--next" id="wrapped-next-btn">下一页 →</button>
+        </div>
+      </div>
+    </section>
 
     <!-- TOAST CONTAINER -->
     <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
@@ -3797,8 +4296,1064 @@
 
         document.getElementById("random-album-btn").addEventListener("click", openRandomAlbum);
         document.getElementById("hero-random-btn").addEventListener("click", openRandomAlbum);
-        window.addEventListener("popstate", openAlbumFromUrl);
-        window.addEventListener("hashchange", openAlbumFromUrl);
+
+        /* ===================================================================
+           /2026 SPOTIFY-WRAPPED ANNUAL SUMMARY & PURE JS QR CODE GENERATOR
+           =================================================================== */
+        const wrappedViewEl = document.getElementById("wrapped-2026-view");
+        const wrappedProgressEl = document.getElementById("wrapped-progress");
+        const wrappedStageEl = document.getElementById("wrapped-stage");
+        const wrappedPrevBtn = document.getElementById("wrapped-prev-btn");
+        const wrappedNextBtn = document.getElementById("wrapped-next-btn");
+        const wrappedCounterEl = document.getElementById("wrapped-page-counter");
+        const wrappedExitBtn = document.getElementById("wrapped-exit-btn");
+        const STORAGE_WRAPPED_2026_KEY = "yzg_records_wrapped_2026_v1";
+
+        const DEFAULT_WRAPPED_URL = "https://ye.realme.top/2026";
+        const WRAPPED_TOTAL_SLIDES = 7;
+        let wrappedSlideIndex = 0;
+        let wrappedSummaryData = null;
+        let wrappedPosterDataUrl = "";
+        let wrappedTouchStartX = 0;
+        let wrappedTouchStartY = 0;
+
+        /* --- Pure JS ISO/IEC 18004 QR Code Encoder (ECC Level M, V1-V10) --- */
+        const QR_EXP = new Uint8Array(512);
+        const QR_LOG = new Uint8Array(256);
+        (function initQrGalois() {
+          let x = 1;
+          for (let i = 0; i < 255; i++) {
+            QR_EXP[i] = x;
+            QR_LOG[x] = i;
+            x <<= 1;
+            if (x & 0x100) x ^= 0x11d;
+          }
+          for (let i = 255; i < 512; i++) QR_EXP[i] = QR_EXP[i - 255];
+        })();
+
+        function qrMul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return QR_EXP[QR_LOG[a] + QR_LOG[b]];
+        }
+
+        function qrRsEcBytes(data, ecCount) {
+          let poly = [1];
+          for (let i = 0; i < ecCount; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            const root = QR_EXP[i];
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= qrMul(poly[j], root);
+            }
+            poly = next;
+          }
+          const res = new Array(data.length + ecCount).fill(0);
+          for (let i = 0; i < data.length; i++) res[i] = data[i];
+          for (let i = 0; i < data.length; i++) {
+            const coef = res[i];
+            if (coef !== 0) {
+              for (let j = 0; j < poly.length; j++) {
+                res[i + j] ^= qrMul(poly[j], coef);
+              }
+            }
+          }
+          return res.slice(data.length);
+        }
+
+        const QR_M_SPECS = [
+          [1, 26, 10, 1, 16, 0, 0],
+          [2, 44, 16, 1, 28, 0, 0],
+          [3, 70, 26, 1, 44, 0, 0],
+          [4, 100, 18, 2, 32, 0, 0],
+          [5, 134, 24, 2, 43, 0, 0],
+          [6, 172, 16, 4, 27, 0, 0],
+          [7, 196, 18, 4, 31, 0, 0],
+          [8, 242, 22, 2, 38, 2, 39],
+          [9, 292, 22, 3, 36, 2, 37],
+          [10, 346, 26, 4, 43, 1, 44]
+        ];
+
+        const QR_ALIGN_COORDS = {
+          1: [],
+          2: [6, 18],
+          3: [6, 22],
+          4: [6, 26],
+          5: [6, 30],
+          6: [6, 34],
+          7: [6, 22, 38],
+          8: [6, 24, 42],
+          9: [6, 26, 46],
+          10: [6, 28, 50]
+        };
+
+        function utf8BytesFromString(str) {
+          if (typeof TextEncoder !== "undefined") {
+            return Array.from(new TextEncoder().encode(str));
+          }
+          const encoded = unescape(encodeURIComponent(str));
+          const out = [];
+          for (let i = 0; i < encoded.length; i++) out.push(encoded.charCodeAt(i));
+          return out;
+        }
+
+        function encodeQrMatrix(text) {
+          const bytes = utf8BytesFromString(text);
+          let spec = null;
+          for (let i = 0; i < QR_M_SPECS.length; i++) {
+            const s = QR_M_SPECS[i];
+            const totalDataBytes = s[3] * s[4] + s[5] * s[6];
+            const overheadBytes = s[0] <= 9 ? 2 : 3;
+            if (bytes.length <= totalDataBytes - overheadBytes) {
+              spec = s;
+              break;
+            }
+          }
+          if (!spec) spec = QR_M_SPECS[QR_M_SPECS.length - 1];
+
+          const [version, , ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] = spec;
+          const totalDataBytes = g1Blocks * g1Data + g2Blocks * g2Data;
+          const ccBits = version <= 9 ? 8 : 16;
+
+          const bits = [];
+          const pushBits = (val, len) => {
+            for (let b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+          };
+
+          pushBits(4, 4); // Byte mode
+          pushBits(bytes.length, ccBits);
+          for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+          const maxDataBits = totalDataBytes * 8;
+          const termLen = Math.min(4, maxDataBits - bits.length);
+          for (let i = 0; i < termLen; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+
+          const dataCodewords = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let byteVal = 0;
+            for (let j = 0; j < 8; j++) byteVal = (byteVal << 1) | bits[i + j];
+            dataCodewords.push(byteVal);
+          }
+          let padToggle = 0;
+          while (dataCodewords.length < totalDataBytes) {
+            dataCodewords.push(padToggle === 0 ? 0xec : 0x11);
+            padToggle ^= 1;
+          }
+
+          const blocks = [];
+          const ecBlocks = [];
+          let offset = 0;
+          for (let i = 0; i < g1Blocks; i++) {
+            const blk = dataCodewords.slice(offset, offset + g1Data);
+            offset += g1Data;
+            blocks.push(blk);
+            ecBlocks.push(qrRsEcBytes(blk, ecPerBlock));
+          }
+          for (let i = 0; i < g2Blocks; i++) {
+            const blk = dataCodewords.slice(offset, offset + g2Data);
+            offset += g2Data;
+            blocks.push(blk);
+            ecBlocks.push(qrRsEcBytes(blk, ecPerBlock));
+          }
+
+          const finalCodewords = [];
+          const maxDataLen = Math.max(g1Data, g2Data);
+          for (let i = 0; i < maxDataLen; i++) {
+            for (let b = 0; b < blocks.length; b++) {
+              if (i < blocks[b].length) finalCodewords.push(blocks[b][i]);
+            }
+          }
+          for (let i = 0; i < ecPerBlock; i++) {
+            for (let b = 0; b < ecBlocks.length; b++) {
+              finalCodewords.push(ecBlocks[b][i]);
+            }
+          }
+
+          const size = version * 4 + 17;
+          const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+          function setFunc(r, c, val) {
+            grid[r][c] = val ? 1 : 0;
+            isFunc[r][c] = 1;
+          }
+
+          function placeFinder(top, left) {
+            for (let r = -1; r <= 7; r++) {
+              for (let c = -1; c <= 7; c++) {
+                const rr = top + r;
+                const cc = left + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                const on =
+                  r >= 0 &&
+                  r <= 6 &&
+                  c >= 0 &&
+                  c <= 6 &&
+                  (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+                setFunc(rr, cc, on);
+              }
+            }
+          }
+
+          placeFinder(0, 0);
+          placeFinder(0, size - 7);
+          placeFinder(size - 7, 0);
+
+          const coords = QR_ALIGN_COORDS[version] || [];
+          for (let i = 0; i < coords.length; i++) {
+            for (let j = 0; j < coords.length; j++) {
+              const cr = coords[i];
+              const cc = coords[j];
+              if (isFunc[cr][cc]) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const on = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                  setFunc(cr + dr, cc + dc, on);
+                }
+              }
+            }
+          }
+
+          for (let i = 8; i < size - 8; i++) {
+            if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+            if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+          }
+
+          setFunc(4 * version + 9, 8, 1);
+
+          for (let i = 0; i < 9; i++) {
+            if (!isFunc[8][i]) isFunc[8][i] = 1;
+            if (!isFunc[i][8]) isFunc[i][8] = 1;
+          }
+          for (let i = 0; i < 8; i++) {
+            isFunc[8][size - 1 - i] = 1;
+            isFunc[size - 1 - i][8] = 1;
+          }
+
+          if (version >= 7) {
+            let rem = version << 12;
+            for (let i = 17; i >= 12; i--) {
+              if ((rem >> i) & 1) rem ^= 0x1f25 << (i - 12);
+            }
+            const verBits = (version << 12) | rem;
+            for (let i = 0; i < 18; i++) {
+              const bit = (verBits >> i) & 1;
+              const a = Math.floor(i / 3);
+              const b = size - 11 + (i % 3);
+              setFunc(a, b, bit);
+              setFunc(b, a, bit);
+            }
+          }
+
+          const streamBits = [];
+          for (let i = 0; i < finalCodewords.length; i++) {
+            for (let b = 7; b >= 0; b--) streamBits.push((finalCodewords[i] >> b) & 1);
+          }
+
+          let bitIdx = 0;
+          let dirUp = true;
+          for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let step = 0; step < size; step++) {
+              const r = dirUp ? size - 1 - step : step;
+              for (let colOffset = 0; colOffset < 2; colOffset++) {
+                const c = right - colOffset;
+                if (!isFunc[r][c]) {
+                  grid[r][c] = bitIdx < streamBits.length ? streamBits[bitIdx++] : 0;
+                }
+              }
+            }
+            dirUp = !dirUp;
+          }
+
+          function applyMaskAndScore(maskId) {
+            const mGrid = grid.map((row) => new Uint8Array(row));
+            for (let r = 0; r < size; r++) {
+              for (let c = 0; c < size; c++) {
+                if (isFunc[r][c]) continue;
+                let inv = false;
+                if (maskId === 0) inv = (r + c) % 2 === 0;
+                else if (maskId === 1) inv = r % 2 === 0;
+                else if (maskId === 2) inv = c % 3 === 0;
+                else if (maskId === 3) inv = (r + c) % 3 === 0;
+                else if (maskId === 4) inv = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+                else if (maskId === 5) inv = ((r * c) % 2) + ((r * c) % 3) === 0;
+                else if (maskId === 6) inv = (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+                else inv = (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+                if (inv) mGrid[r][c] ^= 1;
+              }
+            }
+
+            // Format info for ECC M (00) + maskId
+            const fmtData = maskId;
+            let rem = fmtData << 10;
+            for (let i = 14; i >= 10; i--) {
+              if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+            }
+            const fmt = ((fmtData << 10) | rem) ^ 0x5412;
+
+            for (let i = 0; i <= 5; i++) mGrid[8][i] = (fmt >> (14 - i)) & 1;
+            mGrid[8][7] = (fmt >> 8) & 1;
+            mGrid[8][8] = (fmt >> 7) & 1;
+            mGrid[7][8] = (fmt >> 6) & 1;
+            for (let i = 0; i <= 5; i++) mGrid[5 - i][8] = (fmt >> (5 - i)) & 1;
+
+            for (let i = 0; i <= 6; i++) mGrid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+            for (let i = 0; i <= 7; i++) mGrid[8][size - 8 + i] = (fmt >> (7 - i)) & 1;
+
+            let penalty = 0;
+            // Rule 1
+            for (let r = 0; r < size; r++) {
+              let run = 1;
+              for (let c = 1; c < size; c++) {
+                if (mGrid[r][c] === mGrid[r][c - 1]) run++;
+                else {
+                  if (run >= 5) penalty += 3 + (run - 5);
+                  run = 1;
+                }
+              }
+              if (run >= 5) penalty += 3 + (run - 5);
+            }
+            for (let c = 0; c < size; c++) {
+              let run = 1;
+              for (let r = 1; r < size; r++) {
+                if (mGrid[r][c] === mGrid[r - 1][c]) run++;
+                else {
+                  if (run >= 5) penalty += 3 + (run - 5);
+                  run = 1;
+                }
+              }
+              if (run >= 5) penalty += 3 + (run - 5);
+            }
+            // Rule 2
+            for (let r = 0; r < size - 1; r++) {
+              for (let c = 0; c < size - 1; c++) {
+                const v = mGrid[r][c];
+                if (v === mGrid[r][c + 1] && v === mGrid[r + 1][c] && v === mGrid[r + 1][c + 1]) {
+                  penalty += 3;
+                }
+              }
+            }
+            // Rule 3
+            const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+            const p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+            for (let r = 0; r < size; r++) {
+              for (let c = 0; c <= size - 11; c++) {
+                let m1 = true;
+                let m2 = true;
+                for (let k = 0; k < 11; k++) {
+                  if (mGrid[r][c + k] !== p1[k]) m1 = false;
+                  if (mGrid[r][c + k] !== p2[k]) m2 = false;
+                }
+                if (m1 || m2) penalty += 40;
+              }
+            }
+            for (let c = 0; c < size; c++) {
+              for (let r = 0; r <= size - 11; r++) {
+                let m1 = true;
+                let m2 = true;
+                for (let k = 0; k < 11; k++) {
+                  if (mGrid[r + k][c] !== p1[k]) m1 = false;
+                  if (mGrid[r + k][c] !== p2[k]) m2 = false;
+                }
+                if (m1 || m2) penalty += 40;
+              }
+            }
+            // Rule 4
+            let dark = 0;
+            for (let r = 0; r < size; r++) {
+              for (let c = 0; c < size; c++) if (mGrid[r][c]) dark++;
+            }
+            const pct = (dark * 100) / (size * size);
+            penalty += Math.floor(Math.abs(pct - 50) / 5) * 10;
+
+            return { mGrid, penalty };
+          }
+
+          let best = null;
+          for (let m = 0; m < 8; m++) {
+            const candidate = applyMaskAndScore(m);
+            if (!best || candidate.penalty < best.penalty) best = candidate;
+          }
+          return best.mGrid;
+        }
+
+        function getWrappedQrUrl() {
+          try {
+            const loc = window.location;
+            if (
+              loc.protocol &&
+              (loc.protocol === "http:" || loc.protocol === "https:") &&
+              loc.hostname &&
+              loc.hostname !== "localhost" &&
+              loc.hostname !== "127.0.0.1"
+            ) {
+              return `${loc.origin}/2026`;
+            }
+          } catch (e) {}
+          return DEFAULT_WRAPPED_URL;
+        }
+
+        function randInt(min, max) {
+          return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function pickShuffledAlbums(count) {
+          const pool = ALBUMS_DATA.slice();
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+          return pool.slice(0, Math.min(count, pool.length));
+        }
+
+        function generateWrappedData() {
+          const picked = pickShuffledAlbums(4);
+          const timeSlots = ["深夜", "白天", "中午"];
+          const selectedTimeSlot = timeSlots[randInt(0, timeSlots.length - 1)];
+          const mostPopularAlbum = picked[0] || ALBUMS_DATA[0];
+          const favPeriodAlbum = picked[1] || ALBUMS_DATA[0];
+          const missedAlbum = picked[2] || ALBUMS_DATA[0];
+          const albumOfYear = picked[3] || ALBUMS_DATA[0];
+
+          return {
+            coconutCount: randInt(108, 1280),
+            mostPopularAlbum,
+            mostPopularPlays: randInt(1314, 9876),
+            timeSlot: selectedTimeSlot,
+            favPeriodAlbum,
+            companionHours: randInt(126, 888),
+            missedDays: randInt(28, 312),
+            missedAlbum,
+            albumOfYear,
+            qrUrl: getWrappedQrUrl()
+          };
+        }
+
+        function saveWrappedData(data) {
+          if (!data) return;
+          try {
+            const payload = {
+              coconutCount: data.coconutCount,
+              mostPopularAlbumId: data.mostPopularAlbum.id,
+              mostPopularPlays: data.mostPopularPlays,
+              timeSlot: data.timeSlot,
+              favPeriodAlbumId: data.favPeriodAlbum.id,
+              companionHours: data.companionHours,
+              missedDays: data.missedDays,
+              missedAlbumId: data.missedAlbum.id,
+              albumOfYearId: data.albumOfYear.id
+            };
+            localStorage.setItem(STORAGE_WRAPPED_2026_KEY, JSON.stringify(payload));
+          } catch (e) {}
+        }
+
+        function loadSavedWrappedData() {
+          try {
+            const raw = localStorage.getItem(STORAGE_WRAPPED_2026_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return null;
+
+            const findAlbum = (id) => ALBUMS_DATA.find((a) => a.id === id);
+            const mostPopularAlbum = findAlbum(parsed.mostPopularAlbumId);
+            const favPeriodAlbum = findAlbum(parsed.favPeriodAlbumId);
+            const missedAlbum = findAlbum(parsed.missedAlbumId);
+            const albumOfYear = findAlbum(parsed.albumOfYearId);
+
+            if (
+              typeof parsed.coconutCount !== "number" ||
+              typeof parsed.mostPopularPlays !== "number" ||
+              typeof parsed.companionHours !== "number" ||
+              typeof parsed.missedDays !== "number" ||
+              !parsed.timeSlot ||
+              !mostPopularAlbum ||
+              !favPeriodAlbum ||
+              !missedAlbum ||
+              !albumOfYear
+            ) {
+              return null;
+            }
+
+            return {
+              coconutCount: parsed.coconutCount,
+              mostPopularAlbum,
+              mostPopularPlays: parsed.mostPopularPlays,
+              timeSlot: parsed.timeSlot,
+              favPeriodAlbum,
+              companionHours: parsed.companionHours,
+              missedDays: parsed.missedDays,
+              missedAlbum,
+              albumOfYear,
+              qrUrl: getWrappedQrUrl()
+            };
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function loadCanvasImage(src, fallbackSrc) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => resolve(img);
+            img.onerror = () => {
+              if (fallbackSrc && src !== fallbackSrc) {
+                const fb = new Image();
+                fb.onload = () => resolve(fb);
+                fb.onerror = () => resolve(null);
+                fb.src = fallbackSrc;
+              } else {
+                resolve(null);
+              }
+            };
+            img.src = src;
+          });
+        }
+
+        function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+          const chars = Array.from(String(text || ""));
+          const lines = [];
+          let line = "";
+          for (let i = 0; i < chars.length; i++) {
+            const test = line + chars[i];
+            if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+              lines.push(line);
+              line = chars[i];
+              if (lines.length >= maxLines) {
+                lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+                return lines;
+              }
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        async function renderWrappedPosterImage(data) {
+          const canvas = document.createElement("canvas");
+          const W = 1080;
+          const H = 1720;
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // Background & Swiss Brutalist Frame
+          ctx.fillStyle = "#0B0B0B";
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = "#F5F2EB";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+
+          // Top Brand Row
+          ctx.fillStyle = "#F5F2EB";
+          ctx.font = "bold 28px 'IBM Plex Mono', monospace";
+          ctx.fillText("YEZHIGAO RECORDS®", 72, 98);
+
+          ctx.fillStyle = "#C8FF00";
+          ctx.fillRect(W - 310, 66, 238, 44);
+          ctx.fillStyle = "#0B0B0B";
+          ctx.font = "bold 24px 'IBM Plex Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("2026 WRAPPED", W - 191, 97);
+          ctx.textAlign = "left";
+
+          ctx.strokeStyle = "rgba(245, 242, 235, 0.25)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(72, 130);
+          ctx.lineTo(W - 72, 130);
+          ctx.stroke();
+
+          // Header Headline
+          ctx.fillStyle = "#C8FF00";
+          ctx.font = "bold 26px 'IBM Plex Mono', monospace";
+          ctx.fillText("2026 年度椰汁糕唱片总结报告", 72, 178);
+
+          // Album of the Year Cover Frame
+          const album = data.albumOfYear;
+          const coverSize = 540;
+          const coverX = (W - coverSize) / 2;
+          const coverY = 210;
+
+          ctx.fillStyle = "#151515";
+          ctx.fillRect(coverX, coverY, coverSize, coverSize);
+
+          const fallbackUri = buildSvgPlaceholderDataUri(album);
+          const coverImg = await loadCanvasImage(album.coverImage || fallbackUri, fallbackUri);
+          if (coverImg) {
+            // object-fit: cover + center top crop
+            const iw = coverImg.naturalWidth || coverImg.width || coverSize;
+            const ih = coverImg.naturalHeight || coverImg.height || coverSize;
+            const scale = Math.max(coverSize / iw, coverSize / ih);
+            const sw = coverSize / scale;
+            const sh = coverSize / scale;
+            const sx = Math.max(0, (iw - sw) / 2);
+            const sy = 0;
+            ctx.drawImage(coverImg, sx, sy, sw, sh, coverX, coverY, coverSize, coverSize);
+          }
+
+          ctx.strokeStyle = "#C8FF00";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(coverX, coverY, coverSize, coverSize);
+
+          // Badge on Cover
+          ctx.fillStyle = "#C8FF00";
+          ctx.fillRect(coverX, coverY, 310, 46);
+          ctx.fillStyle = "#0B0B0B";
+          ctx.font = "bold 22px 'IBM Plex Mono', monospace";
+          ctx.fillText("2026 年度唱片 // AOTY", coverX + 16, coverY + 31);
+
+          // Annual Album Title & Artist
+          let cursorY = coverY + coverSize + 58;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#A9A59B";
+          ctx.font = "bold 22px 'IBM Plex Mono', monospace";
+          ctx.fillText(`你的 2026 年度唱片 (${album.id})`, W / 2, cursorY);
+
+          cursorY += 50;
+          ctx.fillStyle = "#F5F2EB";
+          ctx.font = "bold 42px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          const titleLines = wrapCanvasLines(ctx, `《${album.title}》`, W - 160, 2);
+          titleLines.forEach((ln) => {
+            ctx.fillText(ln, W / 2, cursorY);
+            cursorY += 54;
+          });
+
+          ctx.fillStyle = "#A9A59B";
+          ctx.font = "24px 'IBM Plex Mono', monospace";
+          const artistLines = wrapCanvasLines(ctx, album.artist, W - 180, 1);
+          ctx.fillText(artistLines[0] || "", W / 2, cursorY);
+          cursorY += 42;
+
+          // Coconut Count Highlight Block
+          const boxX = 72;
+          const boxW = W - 144;
+          const boxH = 190;
+          ctx.fillStyle = "#C8FF00";
+          ctx.fillRect(boxX, cursorY, boxW, boxH);
+
+          ctx.fillStyle = "#0B0B0B";
+          ctx.font = "bold 24px 'IBM Plex Mono', monospace";
+          ctx.fillText("2026 累计吃掉椰汁糕数量", W / 2, cursorY + 46);
+
+          ctx.font = "900 84px 'Archivo Black', 'PingFang SC', sans-serif";
+          ctx.fillText(`${data.coconutCount} 个`, W / 2, cursorY + 132);
+
+          ctx.font = "bold 20px 'IBM Plex Mono', monospace";
+          ctx.fillText(
+            `${data.timeSlot}最爱听 (${data.companionHours}h) · 年度热播 ${data.mostPopularPlays.toLocaleString()} 次`,
+            W / 2,
+            cursorY + 170
+          );
+
+          // Bottom Centered QR Code
+          const qrMatrix = encodeQrMatrix(data.qrUrl);
+          const modules = qrMatrix.length;
+          const qrTargetPx = 216;
+          const cellSize = Math.floor(qrTargetPx / (modules + 4));
+          const qrActualDraw = cellSize * modules;
+          const quiet = cellSize * 2;
+          const qrBoxSize = qrActualDraw + quiet * 2;
+          const qrBoxX = Math.floor((W - qrBoxSize) / 2);
+          const qrBoxY = H - qrBoxSize - 134;
+
+          ctx.fillStyle = "#F5F2EB";
+          ctx.fillRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize);
+
+          ctx.fillStyle = "#0B0B0B";
+          for (let r = 0; r < modules; r++) {
+            for (let c = 0; c < modules; c++) {
+              if (qrMatrix[r][c]) {
+                ctx.fillRect(
+                  qrBoxX + quiet + c * cellSize,
+                  qrBoxY + quiet + r * cellSize,
+                  cellSize,
+                  cellSize
+                );
+              }
+            }
+          }
+
+          ctx.fillStyle = "#F5F2EB";
+          ctx.font = "bold 22px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          ctx.fillText("长按保存图片 · 微信扫码生成你的 2026 年度报告", W / 2, qrBoxY + qrBoxSize + 40);
+
+          ctx.fillStyle = "#C8FF00";
+          ctx.font = "20px 'IBM Plex Mono', monospace";
+          ctx.fillText(data.qrUrl, W / 2, qrBoxY + qrBoxSize + 74);
+
+          return canvas.toDataURL("image/png");
+        }
+
+        function renderWrappedProgress() {
+          if (!wrappedProgressEl) return;
+          wrappedProgressEl.innerHTML = "";
+          for (let i = 0; i < WRAPPED_TOTAL_SLIDES; i++) {
+            const seg = document.createElement("button");
+            seg.type = "button";
+            seg.className = "wrapped-seg";
+            seg.setAttribute("aria-label", `第 ${i + 1} 页`);
+            if (i < wrappedSlideIndex) seg.classList.add("is-done");
+            if (i === wrappedSlideIndex) seg.classList.add("is-active");
+            seg.innerHTML = `<span class="wrapped-seg-fill"></span>`;
+            seg.addEventListener("click", () => goToWrappedSlide(i));
+            wrappedProgressEl.appendChild(seg);
+          }
+        }
+
+        function renderAlbumFeatureCard(album, statLabel) {
+          const fallbackUri = buildSvgPlaceholderDataUri(album);
+          const imgSrc = album.coverImage || fallbackUri;
+          return `
+            <div class="wrapped-album-feature">
+              <div class="wrapped-feature-cover">
+                <img src="${escapeXml(imgSrc)}" alt="${escapeXml(album.title)}" data-fallback="${escapeXml(fallbackUri)}" referrerpolicy="no-referrer" />
+              </div>
+              <div class="wrapped-feature-info">
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 11px; opacity: 0.72;">${escapeXml(album.id)} · ${escapeXml(album.status)}</div>
+                  <h3 class="wrapped-feature-title">《${escapeXml(album.title)}》</h3>
+                  <p class="wrapped-feature-artist">${escapeXml(album.artist)}</p>
+                </div>
+                <div class="wrapped-stat-chip tabular-nums">${escapeXml(statLabel)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderWrappedSlide() {
+          if (!wrappedViewEl || !wrappedStageEl || !wrappedSummaryData) return;
+          const d = wrappedSummaryData;
+          const themes = ["intro", "lime", "cream", "cobalt", "red", "intro", "finale"];
+          wrappedViewEl.setAttribute("data-theme", themes[wrappedSlideIndex] || "intro");
+          renderWrappedProgress();
+
+          if (wrappedCounterEl) {
+            wrappedCounterEl.textContent = `0${wrappedSlideIndex + 1} / 0${WRAPPED_TOTAL_SLIDES}`;
+          }
+          if (wrappedPrevBtn) wrappedPrevBtn.disabled = wrappedSlideIndex === 0;
+          if (wrappedNextBtn) {
+            wrappedNextBtn.textContent =
+              wrappedSlideIndex === WRAPPED_TOTAL_SLIDES - 1 ? "↻ 再看一遍" : "下一页 →";
+          }
+
+          let html = "";
+
+          if (wrappedSlideIndex === 0) {
+            html = `
+              <div class="wrapped-slide-card">
+                <span class="wrapped-kicker">2026 WRAPPED // 年度听歌与甜品消耗报告</span>
+                <h1 class="wrapped-headline">准备好揭晓你的 2026 椰汁糕记忆了吗？</h1>
+                <p class="wrapped-subtext">
+                  椰汁糕唱片有限公司 4°C 冷藏室主机已为您核算过去一年的 P 图恶搞封面收听轨迹与冰箱进食数据（你的 2026 年度专属报告将保存至当前浏览器）。
+                </p>
+                <div style="padding-top: 8px;">
+                  <button type="button" class="wrapped-action-btn wrapped-action-btn--primary" id="wrapped-start-btn">
+                    点击开启 2026 总结 →
+                  </button>
+                </div>
+              </div>
+            `;
+          } else if (wrappedSlideIndex === 1) {
+            html = `
+              <div class="wrapped-slide-card">
+                <span class="wrapped-kicker">01 / SWEETNESS INTAKE</span>
+                <h2 class="wrapped-headline">今年你一共吃掉了</h2>
+                <div>
+                  <span class="wrapped-big-num">${d.coconutCount}</span>
+                  <span class="wrapped-big-unit">个椰汁糕</span>
+                </div>
+                <p class="wrapped-subtext">
+                  相当于在凌晨两点悄悄打开了 ${Math.max(12, Math.floor(d.coconutCount / 3))} 次冰箱门，血糖与抽象艺术品位同步飙升。
+                </p>
+              </div>
+            `;
+          } else if (wrappedSlideIndex === 2) {
+            html = `
+              <div class="wrapped-slide-card">
+                <span class="wrapped-kicker">02 / MOST PLAYED IN 2026</span>
+                <h2 class="wrapped-headline">2026 最受欢迎的椰汁糕唱片为：</h2>
+                ${renderAlbumFeatureCard(d.mostPopularAlbum, `累计播放 ${d.mostPopularPlays.toLocaleString()} 次`)}
+                <p class="wrapped-subtext">
+                  全群友的手机相册里都存着这张封面，累计播放 ${d.mostPopularPlays.toLocaleString()} 次依然百看不厌。
+                </p>
+              </div>
+            `;
+          } else if (wrappedSlideIndex === 3) {
+            html = `
+              <div class="wrapped-slide-card">
+                <span class="wrapped-kicker">03 / FAVORITE TIME SLOT</span>
+                <h2 class="wrapped-headline">你在「${escapeXml(d.timeSlot)}」最爱听</h2>
+                ${renderAlbumFeatureCard(d.favPeriodAlbum, `一共 ${d.companionHours.toLocaleString()} 小时的陪伴`)}
+                <p class="wrapped-subtext">
+                  每当${escapeXml(d.timeSlot)}到来，你的大脑就会自动循环《${escapeXml(d.favPeriodAlbum.title)}》，一共陪伴了你 ${d.companionHours.toLocaleString()} 个小时。
+                </p>
+              </div>
+            `;
+          } else if (wrappedSlideIndex === 4) {
+            html = `
+              <div class="wrapped-slide-card">
+                <span class="wrapped-kicker">04 / LONG TIME NO HEAR</span>
+                <h2 class="wrapped-headline">你已经有 ${d.missedDays} 天没有收听</h2>
+                ${renderAlbumFeatureCard(d.missedAlbum, `已冷落 ${d.missedDays} 天`)}
+                <p class="wrapped-subtext">
+                  你已经有 ${d.missedDays} 天没有收听《${escapeXml(d.missedAlbum.title)}》了。冰箱第二层那块快过期的椰汁糕正在想你。
+                </p>
+              </div>
+            `;
+          } else if (wrappedSlideIndex === 5) {
+            const aoty = d.albumOfYear;
+            const fallbackUri = buildSvgPlaceholderDataUri(aoty);
+            html = `
+              <div class="wrapped-slide-card">
+                <div class="wrapped-aoty-stage">
+                  <span class="wrapped-kicker">05 / 2026 ALBUM OF THE YEAR</span>
+                  <h2 class="wrapped-headline">你的 2026 年度唱片为：</h2>
+                  <div class="wrapped-aoty-visual">
+                    <img src="${escapeXml(aoty.coverImage || fallbackUri)}" alt="${escapeXml(aoty.title)}" data-fallback="${escapeXml(fallbackUri)}" referrerpolicy="no-referrer" />
+                  </div>
+                  <div>
+                    <h3 class="wrapped-feature-title" style="font-size: clamp(1.4rem, 4vw, 2rem);">《${escapeXml(aoty.title)}》</h3>
+                    <p class="wrapped-feature-artist">${escapeXml(aoty.id)} · ${escapeXml(aoty.artist)}</p>
+                  </div>
+                  <p class="wrapped-subtext">
+                    下一页已为你生成专属分享总结海报，支持长按保存发朋友圈 / 微信群。
+                  </p>
+                </div>
+              </div>
+            `;
+          } else {
+            html = `
+              <div class="wrapped-slide-card">
+                <div class="wrapped-poster-stage">
+                  <span class="wrapped-kicker" style="align-self: center;">06 / SHARE YOUR 2026 WRAPPED</span>
+                  <div class="wrapped-poster-frame">
+                    <img
+                      id="wrapped-poster-img"
+                      class="wrapped-poster-img"
+                      src="${wrappedPosterDataUrl || ""}"
+                      alt="2026 年度椰汁糕唱片总结海报"
+                    />
+                  </div>
+                  <p class="wrapped-poster-hint" id="wrapped-poster-hint">
+                    ${wrappedPosterDataUrl ? "👆 长按上方图片保存到相册 · 底部居中二维码直达 /2026" : "正在压制 2026 年度总结海报…"}
+                  </p>
+                  <div class="wrapped-poster-actions">
+                    <a
+                      id="wrapped-download-link"
+                      class="wrapped-action-btn wrapped-action-btn--primary"
+                      href="${wrappedPosterDataUrl || "#"}"
+                      download="yezhigao-2026-wrapped.png"
+                    >
+                      ⬇ 保存总结图片
+                    </a>
+                    <button type="button" class="wrapped-action-btn" id="wrapped-copy-url-btn">
+                      ↗ 复制 /2026 链接
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          wrappedStageEl.innerHTML = html;
+          wrappedStageEl.scrollTop = 0;
+
+          wrappedStageEl.querySelectorAll("img[data-fallback]").forEach((imgEl) => {
+            imgEl.addEventListener("error", function () {
+              const fb = this.getAttribute("data-fallback");
+              if (fb && this.src !== fb) this.src = fb;
+            });
+          });
+
+          const startBtn = document.getElementById("wrapped-start-btn");
+          if (startBtn) {
+            startBtn.addEventListener("click", () => goToWrappedSlide(1));
+          }
+
+          const copyUrlBtn = document.getElementById("wrapped-copy-url-btn");
+          if (copyUrlBtn) {
+            copyUrlBtn.addEventListener("click", async () => {
+              const copyMsg = `我的 2026 年度椰汁糕唱片是《${d.albumOfYear.title}》，今年一共吃掉了 ${d.coconutCount} 个椰汁糕！你也来测测：${d.qrUrl}`;
+              const ok = await copyTextToClipboard(copyMsg);
+              showToast(
+                ok ? "WRAPPED SHARE" : "SHARE LINK",
+                ok ? "2026 年度总结文案与 /2026 链接已复制！" : copyMsg
+              );
+            });
+          }
+        }
+
+        function refreshWrappedPoster(dataSnapshot) {
+          wrappedPosterDataUrl = "";
+          renderWrappedPosterImage(dataSnapshot).then((url) => {
+            if (wrappedSummaryData !== dataSnapshot) return;
+            wrappedPosterDataUrl = url;
+            const imgEl = document.getElementById("wrapped-poster-img");
+            const dlEl = document.getElementById("wrapped-download-link");
+            const hintEl = document.getElementById("wrapped-poster-hint");
+            if (imgEl) imgEl.src = url;
+            if (dlEl) dlEl.href = url;
+            if (hintEl) hintEl.textContent = "👆 长按上方图片保存到相册 · 底部居中二维码直达 /2026";
+          });
+        }
+
+        function goToWrappedSlide(index) {
+          if (index < 0) index = 0;
+          if (index >= WRAPPED_TOTAL_SLIDES) index = 0;
+          wrappedSlideIndex = index;
+          renderWrappedSlide();
+        }
+
+        function isWrapped2026Route() {
+          try {
+            const path = window.location.pathname.replace(/\/+$/, "");
+            if (path === "/2026") return true;
+            if (window.location.hash === "#/2026" || window.location.hash === "#/2026/") return true;
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("page") === "2026") return true;
+          } catch (e) {}
+          return false;
+        }
+
+        function enterWrappedView(pushHistory) {
+          if (pushHistory) {
+            try {
+              window.history.pushState({ wrapped2026: true }, "", "/2026");
+            } catch (e) {}
+          }
+          if (modalEl.classList.contains("is-open")) closeModal();
+          if (posterModalEl.classList.contains("is-open")) closePosterModal();
+
+          const saved = loadSavedWrappedData();
+          if (saved) {
+            wrappedSummaryData = saved;
+            wrappedSlideIndex = WRAPPED_TOTAL_SLIDES - 1;
+          } else {
+            wrappedSummaryData = generateWrappedData();
+            saveWrappedData(wrappedSummaryData);
+            wrappedSlideIndex = 0;
+          }
+          refreshWrappedPoster(wrappedSummaryData);
+
+          document.body.classList.add("is-wrapped-route");
+          wrappedViewEl.classList.add("is-active");
+          wrappedViewEl.setAttribute("aria-hidden", "false");
+          document.title = "2026 年度椰汁糕听歌报告 · YEZHIGAO RECORDS®";
+          renderWrappedSlide();
+        }
+
+        function exitWrappedView(pushHistory) {
+          if (pushHistory) {
+            try {
+              window.history.pushState({}, "", "/");
+            } catch (e) {}
+          }
+          document.body.classList.remove("is-wrapped-route");
+          wrappedViewEl.classList.remove("is-active");
+          wrappedViewEl.setAttribute("aria-hidden", "true");
+          document.title = "YEZHIGAO RECORDS® · 椰汁糕唱片有限公司";
+        }
+
+        if (wrappedPrevBtn) {
+          wrappedPrevBtn.addEventListener("click", () => {
+            if (wrappedSlideIndex > 0) goToWrappedSlide(wrappedSlideIndex - 1);
+          });
+        }
+        if (wrappedNextBtn) {
+          wrappedNextBtn.addEventListener("click", () => {
+            if (wrappedSlideIndex < WRAPPED_TOTAL_SLIDES - 1) {
+              goToWrappedSlide(wrappedSlideIndex + 1);
+            } else {
+              goToWrappedSlide(0);
+            }
+          });
+        }
+        if (wrappedExitBtn) {
+          wrappedExitBtn.addEventListener("click", () => exitWrappedView(true));
+        }
+
+        if (wrappedStageEl) {
+          wrappedStageEl.addEventListener(
+            "touchstart",
+            (e) => {
+              if (!e.touches || !e.touches[0]) return;
+              wrappedTouchStartX = e.touches[0].clientX;
+              wrappedTouchStartY = e.touches[0].clientY;
+            },
+            { passive: true }
+          );
+
+          wrappedStageEl.addEventListener(
+            "touchend",
+            (e) => {
+              if (!e.changedTouches || !e.changedTouches[0]) return;
+              const dx = e.changedTouches[0].clientX - wrappedTouchStartX;
+              const dy = e.changedTouches[0].clientY - wrappedTouchStartY;
+              if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                if (dx < 0 && wrappedSlideIndex < WRAPPED_TOTAL_SLIDES - 1) {
+                  goToWrappedSlide(wrappedSlideIndex + 1);
+                } else if (dx > 0 && wrappedSlideIndex > 0) {
+                  goToWrappedSlide(wrappedSlideIndex - 1);
+                }
+              }
+            },
+            { passive: true }
+          );
+
+          wrappedStageEl.addEventListener("click", (e) => {
+            if (wrappedSlideIndex === WRAPPED_TOTAL_SLIDES - 1) return;
+            if (e.target.closest("button, a, img, .wrapped-album-feature")) return;
+            const rect = wrappedStageEl.getBoundingClientRect();
+            const ratioX = (e.clientX - rect.left) / Math.max(1, rect.width);
+            if (ratioX < 0.28) {
+              if (wrappedSlideIndex > 0) goToWrappedSlide(wrappedSlideIndex - 1);
+            } else {
+              if (wrappedSlideIndex < WRAPPED_TOTAL_SLIDES - 1) {
+                goToWrappedSlide(wrappedSlideIndex + 1);
+              }
+            }
+          });
+        }
+
+        document.querySelectorAll("[data-wrapped-link]").forEach((linkEl) => {
+          linkEl.addEventListener("click", (e) => {
+            e.preventDefault();
+            enterWrappedView(true);
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (!wrappedViewEl.classList.contains("is-active")) return;
+          if (e.key === "ArrowRight" || e.key === " ") {
+            e.preventDefault();
+            wrappedNextBtn.click();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            wrappedPrevBtn.click();
+          } else if (e.key === "Escape") {
+            exitWrappedView(true);
+          }
+        });
+
+        function handleRouteChange() {
+          if (isWrapped2026Route()) {
+            enterWrappedView(false);
+          } else {
+            if (wrappedViewEl.classList.contains("is-active")) {
+              exitWrappedView(false);
+            }
+            openAlbumFromUrl();
+          }
+        }
+
+        window.addEventListener("popstate", handleRouteChange);
+        window.addEventListener("hashchange", handleRouteChange);
 
         /* 初始化渲染 */
         renderNewArrivals();
@@ -3806,7 +5361,7 @@
         renderCatalog("all");
         renderTour();
         renderMerch();
-        openAlbumFromUrl();
+        handleRouteChange();
       })();
     </script>
   </body>
