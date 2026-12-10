@@ -255,6 +255,296 @@
       }
 
       /* ---------------------------------------------------------------------
+         2.5 TOP NEW ARRIVALS REEL (Rolling 6-Album Showcase + Batch Share)
+         --------------------------------------------------------------------- */
+      .new-arrivals-section {
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border-bottom: 1px solid var(--border-strong-dark);
+        padding: 20px 0 24px;
+      }
+
+      @media (min-width: 768px) {
+        .new-arrivals-section {
+          padding: 24px 0 30px;
+        }
+      }
+
+      .arrivals-header {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      @media (min-width: 768px) {
+        .arrivals-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .arrivals-kicker-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .arrivals-badge {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        padding: 2px 8px;
+        letter-spacing: 0.05em;
+      }
+
+      .arrivals-submeta {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-light);
+      }
+
+      .arrivals-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--ink-cream);
+      }
+
+      .arrivals-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .arrivals-share-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        border: 1px solid var(--accent-lime);
+        padding: 10px 16px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        transition: background-color 150ms ease, transform 120ms ease;
+      }
+
+      .arrivals-share-btn:hover {
+        background-color: var(--ink-cream);
+        border-color: var(--ink-cream);
+      }
+
+      .arrivals-share-btn:active {
+        transform: scale(0.98);
+      }
+
+      .arrivals-toggle-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-cream);
+        border: 1px solid var(--border-light);
+        padding: 10px 12px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .arrivals-toggle-btn:hover {
+        background-color: var(--ink-cream);
+        color: var(--ink-black);
+      }
+
+      .arrivals-viewport {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        cursor: grab;
+      }
+
+      .arrivals-viewport::-webkit-scrollbar {
+        display: none;
+      }
+
+      .arrivals-track {
+        display: flex;
+        width: max-content;
+      }
+
+      .arrivals-set {
+        display: flex;
+        gap: 14px;
+        padding-right: 14px;
+        flex-shrink: 0;
+      }
+
+      .arrival-card {
+        width: 204px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--surface-dark);
+        border: 1px solid var(--border-light);
+        color: var(--ink-cream);
+        text-align: left;
+        padding: 0;
+        transition: border-color 160ms ease, transform 180ms var(--ease-out-expo);
+      }
+
+      @media (min-width: 768px) {
+        .arrival-card {
+          width: 248px;
+        }
+      }
+
+      .arrival-card:hover {
+        border-color: var(--accent-lime);
+        transform: translateY(-2px);
+      }
+
+      .arrival-card:active {
+        transform: scale(0.99);
+      }
+
+      .arrival-cover-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: var(--bg-black);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .arrival-cover-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 280ms var(--ease-out-expo);
+      }
+
+      .arrival-card:hover .arrival-cover-img {
+        transform: scale(1.04);
+      }
+
+      .arrival-new-pill {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background-color: var(--accent-lime);
+        color: var(--ink-black);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        letter-spacing: 0.04em;
+        border: 1px solid var(--bg-black);
+      }
+
+      .arrival-card-body {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .arrival-cat-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-muted-light);
+      }
+
+      .arrival-status {
+        color: var(--accent-lime);
+        font-weight: 700;
+      }
+
+      .arrival-title {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink-cream);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .arrival-artist {
+        margin: 0;
+        font-size: 12px;
+        color: var(--ink-muted-light);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .arrival-foot {
+        padding-top: 8px;
+        border-top: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--accent-lime);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .arrivals-share-panel {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+        padding: 14px;
+        border: 1px solid var(--accent-lime);
+        background-color: var(--surface-dark);
+      }
+
+      .arrivals-share-panel.is-open {
+        display: flex;
+      }
+
+      .arrivals-share-copy-box {
+        width: 100%;
+        min-height: 130px;
+        resize: none;
+        padding: 10px;
+        background-color: var(--bg-black);
+        color: var(--ink-cream);
+        border: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      /* ---------------------------------------------------------------------
          3. HERO SECTION (Swiss Grid Split + 4-Cell Metrics Strip)
          --------------------------------------------------------------------- */
       .hero-section {
@@ -1544,6 +1834,7 @@
       <div class="container header-inner">
         <a href="#top" class="brand-wordmark">YZG REC.®</a>
         <nav class="header-nav" aria-label="主导航">
+          <a href="#new-arrivals" class="nav-link">上新</a>
           <a href="#catalog" class="nav-link">目录</a>
           <a href="#manifesto" class="nav-link">宣言</a>
           <a href="#tour" class="nav-link">巡演</a>
@@ -1562,6 +1853,56 @@
     </div>
 
     <main id="top">
+      <!-- 1.5 TOP NEW ARRIVALS SECTION -->
+      <section id="new-arrivals" class="new-arrivals-section" aria-label="本期专辑上新">
+        <div class="container">
+          <div class="arrivals-header">
+            <div>
+              <div class="arrivals-kicker-row">
+                <span class="arrivals-badge tabular-nums">NEW ARRIVALS // 06 FRESH DROPS</span>
+                <span class="arrivals-submeta tabular-nums">点击封面查看详情 · 支持左右滑动浏览</span>
+              </div>
+              <h2 class="arrivals-title">本期专辑上新 · JUST PRESSED</h2>
+            </div>
+
+            <div class="arrivals-actions">
+              <button type="button" class="arrivals-toggle-btn" id="arrivals-pause-btn" aria-pressed="false">
+                ⏸ 暂停滚动
+              </button>
+              <button type="button" class="arrivals-share-btn" id="arrivals-share-btn">
+                ↗ 分享本期上新
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arrivals-viewport" id="arrivals-viewport" aria-label="新专辑滚动橱窗">
+          <div class="arrivals-track" id="arrivals-track"></div>
+        </div>
+
+        <div class="container">
+          <div class="arrivals-share-panel" id="arrivals-share-panel">
+            <div class="share-panel-head">
+              <span>NEW DROPS SHARE // 本期上新合集分享文案（含全部 6 张新专辑名 + 网址）</span>
+              <span id="arrivals-share-status">已生成分享链接</span>
+            </div>
+            <textarea
+              class="arrivals-share-copy-box"
+              id="arrivals-share-textarea"
+              readonly
+              aria-label="本期上新分享文案与网址"
+            ></textarea>
+            <div class="share-panel-actions">
+              <span class="share-hint">群友点开链接即可直接在顶部看到本期上新</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="arrivals-toggle-btn" id="arrivals-share-close-btn" style="min-height: 40px; padding: 8px 12px;">收起</button>
+                <button type="button" class="share-copy-btn" id="arrivals-share-copy-btn">再次复制文案</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 2. HERO SECTION -->
       <section class="hero-section">
         <div class="container">
@@ -1628,7 +1969,7 @@
           <div class="hero-metrics-strip tabular-nums" aria-label="厂牌统计数据">
             <div class="metric-cell">
               <span class="metric-label">CATALOG RELEASES</span>
-              <span class="metric-value" id="metric-album-count">25 张馆藏大碟</span>
+              <span class="metric-value" id="metric-album-count">32 张馆藏大碟</span>
             </div>
             <div class="metric-cell">
               <span class="metric-label">SWEETNESS INDEX</span>
@@ -2448,7 +2789,185 @@
             { title: "03. Sushi (回转寿司带上的凉粉)", time: "03:12" },
             { title: "04. Lost All My Friends (发完这张图失去所有群友)", time: "04:19" }
           ]
+        },
+        {
+          id: "YZG-026",
+          category: "special",
+          status: "正在解冻",
+          hot: true,
+          // 原专辑：Mariah Carey - 《Merry Christmas》(1994)
+          coverImage: "/assets/aistudio/db6d3bf6f9f87f9a41b8e39393e6f0c0_2c85b7eb.png",
+          originalImage: "",
+          title: "Merry Christmas (牛马圣诞：正在解冻中)",
+          artist: "Mariah Ye / 玛丽亚·叶 (原版: Mariah Carey)",
+          sweetness: "红丝绒肉桂全糖",
+          bpm: "150 BPM",
+          format: "180g 圣诞解冻限季彩胶",
+          duration: "39:25",
+          xrayNote: "每年 12 月准时从冰箱冷冻室解冻复出 · 养老保险级海豚音预警",
+          review:
+            "恶搞致敬全球圣诞养老金女王 Mariah Carey 1994 年传世神专《Merry Christmas》。主理人以一头蓬松棕色卷发配红白毛领圣诞紧身裙跪坐雪地，戴着蓝牙降噪耳机与黑框眼镜露出温婉微笑——无需任何文字说明，全群都听到了前奏响起的养老保险铃声。",
+          tracks: [
+            { title: "01. All I Want for Christmas Is 椰汁糕", time: "04:01" },
+            { title: "02. Silent Night (群主睡觉了别艾特)", time: "03:41" },
+            { title: "03. Santa Claus Is Comin' to 沙县", time: "03:24" },
+            { title: "04. 年终奖何时到账（海豚音祈祷版）", time: "04:18" }
+          ]
+        },
+        {
+          id: "YZG-027",
+          category: "experimental",
+          status: "白金双碟",
+          hot: true,
+          // 原专辑：Beyoncé - 《I AM... SASHA FIERCE (Platinum Edition)》(2008)
+          coverImage: "/assets/aistudio/Weixin_Image_20261210171817_61005_23_03c75d3c.jpg",
+          originalImage: "",
+          title: "I AM... YEZHIHAO FIERCE (我是椰汁豪 · 白金版)",
+          artist: "Beyoncé Ye / 碧昂丝·叶 (原版: Beyoncé)",
+          sweetness: "白金冷萃零度糖",
+          bpm: "128 BPM",
+          format: "白金黑白蚀刻双黑胶",
+          duration: "54:12",
+          xrayNote: "左手轻抚黑纱 · 钻戒蝴蝶手链与小胡茬达成天后级和解",
+          review:
+            "恶搞致敬乐坛女皇 Beyoncé 2008 年格莱美横扫神专《I AM... SASHA FIERCE》白金典藏版。黑白高反差光影下，主理人抚摸长发展现冷峻凝视，右手佩戴璀璨蝴蝶链条手饰——既可以是端庄优雅的《Halo》，也可以是随时准备发飙的《Single Ladies》。",
+          tracks: [
+            { title: "01. Single Ladies (单身群友把冰箱塞满)", time: "03:13" },
+            { title: "02. Halo (冷藏室打开瞬间的圣光)", time: "04:21" },
+            { title: "03. If I Were a 椰汁糕", time: "04:09" },
+            { title: "04. Diva (茶水间女王)", time: "03:20" }
+          ]
+        },
+        {
+          id: "YZG-028",
+          category: "experimental",
+          status: "地下神专",
+          hot: true,
+          // 原专辑：DJ小女孩 - 《节奏的奴隶》(2024)
+          coverImage: "/assets/aistudio/Weixin_Image_20261210171806_61003_23_0e11c575.jpg",
+          originalImage: "",
+          title: "节奏的奴隶 (Slave to the Coconut Rhythm)",
+          artist: "DJ小女孩 (叶志豪重制版) (原版: DJ小女孩)",
+          sweetness: "千禧土酷爆浆甜",
+          bpm: "160 BPM",
+          format: "电视雪花屏扫描线刻录 CD-R",
+          duration: "36:44",
+          xrayNote: "眼角粘贴五角星贴纸 · 厚重齐刘海精准遮住半条眉毛",
+          review:
+            "恶搞致敬华语地下电子/Hyperpop 现象级制作人 DJ小女孩 2024 年破圈神专《节奏的奴隶》。CRT 老式显像管横向扫描线配合右下角鲜红宋体大字，齐刘海黑长直下那双透过眼镜审视世人的眼睛，完美复刻了中文互联网千禧土酷俱乐部美学。",
+          tracks: [
+            { title: "01. 节奏的奴隶（沙县网吧混音）", time: "03:08" },
+            { title: "02. 眼角那颗五角星", time: "02:45" },
+            { title: "03. 扫描线里的椰奶舞曲", time: "03:52" },
+            { title: "04. 土到极致就是先锋（Extended Club Mix）", time: "05:19" }
+          ]
+        },
+        {
+          id: "YZG-029",
+          category: "pop",
+          status: "地铁奇观",
+          hot: true,
+          // 原专辑：Caroline Polachek - 《Desire, I Want to Turn Into You》(2023)
+          coverImage: "/assets/aistudio/Weixin_Image_20261210171801_61002_23_1f41a64a.jpg",
+          originalImage: "",
+          title: "Desire, I Want to Turn Into 椰汁糕 (地铁爬行版)",
+          artist: "Caroline Ye / 卡罗琳·叶 (原版: Caroline Polachek)",
+          sweetness: "地铁沙尘三分糖",
+          bpm: "125 BPM",
+          format: "伦敦贝克卢线沙砾混装彩胶",
+          duration: "45:10",
+          xrayNote: "早高峰车厢内全员冷漠旁观 · 座位下贴有 VESUVIUS 火山贴纸",
+          review:
+            "恶搞致敬独立流行艺术女神 Caroline Polachek 2023 年满分神专《Desire, I Want to Turn Into You》。在拥挤的早高峰地铁车厢里铺满黄沙，身着米色吊带睡裙、戴着头戴式银色耳机四肢着地爬行——周围乘客甚至懒得抬眼看你一眼，精神状态领先当代打工人群体十年。",
+          tracks: [
+            { title: "01. Welcome To My 地铁车厢", time: "03:52" },
+            { title: "02. Bunny Is A 椰汁糕", time: "03:17" },
+            { title: "03. Sunset (沙县门口的晚霞)", time: "02:43" },
+            { title: "04. Billions (冰箱里有一百亿盒)", time: "04:56" }
+          ]
+        },
+        {
+          id: "YZG-030",
+          category: "experimental",
+          status: "赛博义体",
+          hot: true,
+          // 原专辑：Arca - 《KiCk i》(2020)
+          coverImage: "/assets/aistudio/Weixin_Image_20261210171749_60999_23_89e5345c.png",
+          originalImage: "",
+          title: "KiCk i (赛博机械腿椰汁糕)",
+          artist: "Arca Ye / 阿卡·叶 (原版: Arca)",
+          sweetness: "液态水银无糖",
+          bpm: "144 BPM",
+          format: "180g 钛合金反光异形胶",
+          duration: "38:52",
+          xrayNote: "下半身已升级为未来主义铬金属义肢 · 脚底自带 RGB 氛围灯",
+          review:
+            "恶搞致敬先锋实验电子音乐人 Arca 格莱美提名神专《KiCk i》。上半身保留了平静的黑框眼镜与比基尼，下半身直接焊上两根粗壮闪亮的赛博机械金属腿站在发光涟漪之上——就算身体已经进化为后人类仿生人，眼神依然透着一股刚加完班的疲惫。",
+          tracks: [
+            { title: "01. Nonbinary (既不是布丁也不是凉粉)", time: "02:19" },
+            { title: "02. Time (打卡倒计时)", time: "02:45" },
+            { title: "03. KLK (咔嚓拧开椰奶盖)", time: "03:47" },
+            { title: "04. Mequetrefe (机械腿走路带风)", time: "02:20" }
+          ]
+        },
+        {
+          id: "YZG-031",
+          category: "experimental",
+          status: "艺术殿堂",
+          hot: false,
+          // 原专辑：Björk - 《Homogenic》(1997)
+          coverImage: "/assets/aistudio/Weixin_Image_20261210171756_61000_23_df6e7d37.jpg",
+          originalImage: "",
+          title: "Homogenic (均质椰奶 · 青花瓷和服版)",
+          artist: "Björk Ye / 比约克·叶 (原版: Björk)",
+          sweetness: "冰岛火山矿泉微甜",
+          bpm: "112 BPM",
+          format: "青花瓷釉面重磅双黑胶",
+          duration: "43:35",
+          xrayNote: "双丸子巨型盘发 + 颈部 16 圈黄铜环 + 银色超长美甲十连击",
+          review:
+            "恶搞致敬冰岛国宝级天后 Björk 1997 年永恒经典《Homogenic》暨 Alexander McQueen 传奇造型。蓝白印花立领和服内衬大红里布、颈套沉重铜环、双手十指戴满银灰尖甲优雅交叠，将极地冰川电子脉冲注入每一勺均质化椰汁糕之中。",
+          tracks: [
+            { title: "01. Hunter (冰箱夜行猎手)", time: "04:15" },
+            { title: "02. Jóga (椰汁与地质学)", time: "05:05" },
+            { title: "03. Bachelorette (颈环有点勒但很高级)", time: "05:12" },
+            { title: "04. All Is Full of Coconut Love", time: "04:32" }
+          ]
+        },
+        {
+          id: "YZG-032",
+          category: "special",
+          status: "黄金高定",
+          hot: true,
+          // 奢华豹纹高定俱乐部美学（致敬欧美说唱天后豹纹毛绒皮草 × 金箔美甲时尚大片）
+          coverImage: "/assets/aistudio/Weixin_Image_20261210171820_61006_23_41df5a63.jpg",
+          originalImage: "",
+          title: "GOLDEN LEOPARD COUTURE (黄金豹纹高定椰)",
+          artist: "Ye Minaj / 黄金豹纹叶志豪",
+          sweetness: "24K 金箔焦糖椰奶",
+          bpm: "126 BPM",
+          format: "24K 镀金豹纹限定礼盒",
+          duration: "35:08",
+          xrayNote: "纯金金属手套镶嵌超长水钻甲片 · 胸口挂着比拳头还大的豹纹香奈儿",
+          review:
+            "极繁主义奢华风巅峰之作！头顶斑点豹纹齐刘海长发、身披超厚棕色貂绒大衣、双手戴上耀眼金属金手套并在镜框两侧比出“老娘最大”的手势——如果群里有人中了彩票头等奖，请直接用这张照片发朋友圈官宣。",
+          tracks: [
+            { title: "01. Gold Gloves (戴着金手套没法抢红包)", time: "03:11" },
+            { title: "02. Leopard Bangs (豹纹刘海遮不住眼神)", time: "02:58" },
+            { title: "03. Chanel & Shaxian (奢华与沙县的辩证法)", time: "03:45" },
+            { title: "04. Fur Coat in Fridge (穿貂进冷藏室)", time: "04:02" }
+          ]
         }
+      ];
+
+      /* 本期顶部「专辑上新」展示清单（对应本次新增的 6 张专辑编号） */
+      const NEW_ARRIVAL_IDS = [
+        "YZG-027",
+        "YZG-028",
+        "YZG-029",
+        "YZG-030",
+        "YZG-031",
+        "YZG-032"
       ];
 
       /* 世界巡演假日程配置 */
@@ -2542,6 +3061,15 @@
          ===================================================================== */
       (function () {
         const catalogGrid = document.getElementById("catalog-grid");
+        const arrivalsViewport = document.getElementById("arrivals-viewport");
+        const arrivalsTrack = document.getElementById("arrivals-track");
+        const arrivalsPauseBtn = document.getElementById("arrivals-pause-btn");
+        const arrivalsShareBtn = document.getElementById("arrivals-share-btn");
+        const arrivalsSharePanel = document.getElementById("arrivals-share-panel");
+        const arrivalsShareTextarea = document.getElementById("arrivals-share-textarea");
+        const arrivalsShareStatus = document.getElementById("arrivals-share-status");
+        const arrivalsShareCopyBtn = document.getElementById("arrivals-share-copy-btn");
+        const arrivalsShareCloseBtn = document.getElementById("arrivals-share-close-btn");
         const tourList = document.getElementById("tour-list");
         const merchGrid = document.getElementById("merch-grid");
         const filterBtns = document.querySelectorAll(".filter-btn");
@@ -2701,6 +3229,156 @@
           });
         }
 
+        function getNewArrivalAlbums() {
+          return NEW_ARRIVAL_IDS
+            .map((id) => ALBUMS_DATA.find((a) => a.id === id))
+            .filter(Boolean);
+        }
+
+        function buildNewArrivalsSetElement(albums, isClone) {
+          const setEl = document.createElement("div");
+          setEl.className = "arrivals-set";
+          if (isClone) setEl.setAttribute("aria-hidden", "true");
+
+          albums.forEach((album, idx) => {
+            const globalIdx = ALBUMS_DATA.findIndex((x) => x.id === album.id);
+            const fallbackUri = buildSvgPlaceholderDataUri(album);
+            const imgSrc = album.coverImage || fallbackUri;
+
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "arrival-card";
+            card.setAttribute("aria-label", `查看上新专辑 ${album.title}`);
+            if (isClone) card.tabIndex = -1;
+
+            card.innerHTML = `
+              <div class="arrival-cover-wrap">
+                <img
+                  class="arrival-cover-img"
+                  src="${escapeXml(imgSrc)}"
+                  alt="${escapeXml(album.title)}"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="arrival-new-pill tabular-nums">NEW #0${idx + 1}</span>
+              </div>
+              <div class="arrival-card-body">
+                <div>
+                  <div class="arrival-cat-row tabular-nums">
+                    <span>${escapeXml(album.id)}</span>
+                    <span class="arrival-status">${escapeXml(album.status)}</span>
+                  </div>
+                  <h3 class="arrival-title">${escapeXml(album.title)}</h3>
+                  <p class="arrival-artist">${escapeXml(album.artist)}</p>
+                </div>
+                <div class="arrival-foot tabular-nums">
+                  <span>${escapeXml(album.bpm)}</span>
+                  <span>查看详情 ↗</span>
+                </div>
+              </div>
+            `;
+
+            const imgEl = card.querySelector("img");
+            imgEl.addEventListener("error", function () {
+              if (this.src !== fallbackUri) {
+                this.src = fallbackUri;
+              }
+            });
+
+            card.addEventListener("click", () => openModal(globalIdx));
+            setEl.appendChild(card);
+          });
+
+          return setEl;
+        }
+
+        let arrivalsPrimarySet = null;
+        let arrivalsManualPause = false;
+        let arrivalsInteractionPausedUntil = 0;
+        let arrivalsHoverPaused = false;
+        let arrivalsScrollPos = 0;
+
+        function renderNewArrivals() {
+          if (!arrivalsTrack) return;
+          const newAlbums = getNewArrivalAlbums();
+          arrivalsTrack.innerHTML = "";
+          arrivalsPrimarySet = buildNewArrivalsSetElement(newAlbums, false);
+          const cloneSet = buildNewArrivalsSetElement(newAlbums, true);
+          arrivalsTrack.appendChild(arrivalsPrimarySet);
+          arrivalsTrack.appendChild(cloneSet);
+        }
+
+        function initArrivalsAutoScroll() {
+          if (!arrivalsViewport || !arrivalsTrack) return;
+
+          const prefersReduced =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          if (prefersReduced && arrivalsPauseBtn) {
+            arrivalsManualPause = true;
+            arrivalsPauseBtn.textContent = "▶ 自动滚动";
+            arrivalsPauseBtn.setAttribute("aria-pressed", "true");
+          }
+
+          let lastTs = 0;
+
+          const pauseTemporarily = () => {
+            arrivalsInteractionPausedUntil = performance.now() + 2000;
+            arrivalsScrollPos = arrivalsViewport.scrollLeft;
+          };
+
+          arrivalsViewport.addEventListener("mouseenter", () => {
+            arrivalsHoverPaused = true;
+          });
+          arrivalsViewport.addEventListener("mouseleave", () => {
+            arrivalsHoverPaused = false;
+            arrivalsScrollPos = arrivalsViewport.scrollLeft;
+          });
+          arrivalsViewport.addEventListener("touchstart", pauseTemporarily, { passive: true });
+          arrivalsViewport.addEventListener("touchend", pauseTemporarily, { passive: true });
+          arrivalsViewport.addEventListener("pointerdown", pauseTemporarily, { passive: true });
+          arrivalsViewport.addEventListener("wheel", pauseTemporarily, { passive: true });
+
+          if (arrivalsPauseBtn) {
+            arrivalsPauseBtn.addEventListener("click", () => {
+              arrivalsManualPause = !arrivalsManualPause;
+              arrivalsScrollPos = arrivalsViewport.scrollLeft;
+              arrivalsPauseBtn.textContent = arrivalsManualPause ? "▶ 自动滚动" : "⏸ 暂停滚动";
+              arrivalsPauseBtn.setAttribute("aria-pressed", String(arrivalsManualPause));
+            });
+          }
+
+          function step(ts) {
+            if (!lastTs) lastTs = ts;
+            const dt = Math.min((ts - lastTs) / 1000, 0.05);
+            lastTs = ts;
+
+            const isBlocked =
+              arrivalsManualPause ||
+              arrivalsHoverPaused ||
+              ts < arrivalsInteractionPausedUntil ||
+              modalEl.classList.contains("is-open") ||
+              posterModalEl.classList.contains("is-open");
+
+            if (!isBlocked && arrivalsPrimarySet) {
+              const loopWidth = arrivalsPrimarySet.offsetWidth;
+              if (loopWidth > 0) {
+                arrivalsScrollPos += 44 * dt;
+                if (arrivalsScrollPos >= loopWidth) {
+                  arrivalsScrollPos -= loopWidth;
+                }
+                arrivalsViewport.scrollLeft = arrivalsScrollPos;
+              }
+            } else {
+              arrivalsScrollPos = arrivalsViewport.scrollLeft;
+            }
+
+            requestAnimationFrame(step);
+          }
+
+          requestAnimationFrame(step);
+        }
+
         let activePosterToast = "";
 
         function openPosterModal(item) {
@@ -2821,9 +3499,29 @@
           }
         }
 
+        function buildNewArrivalsShareUrl() {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("album");
+            url.hash = "";
+            return url.toString();
+          } catch (e) {
+            return `${window.location.origin}${window.location.pathname}`;
+          }
+        }
+
         function buildShareCopy(album) {
           const shareUrl = buildShareUrl(album.id);
           return `你的好友在椰汁糕唱片有限公司分享给你一首新专辑《${album.title}》 ${shareUrl} 快来查看详情吧！`;
+        }
+
+        function buildNewArrivalsShareCopy() {
+          const newAlbums = getNewArrivalAlbums();
+          const titlesText = newAlbums
+            .map((album, idx) => `${idx + 1}. 《${album.title}》`)
+            .join("\n");
+          const siteUrl = buildNewArrivalsShareUrl();
+          return `你的好友在椰汁糕唱片有限公司分享了本期新碟上新（共 ${newAlbums.length} 张）：\n${titlesText}\n点击链接立即查看全部上新专辑：\n${siteUrl}`;
         }
 
         function syncUrlWithAlbum(albumId) {
@@ -2841,22 +3539,24 @@
           } catch (e) {}
         }
 
-        async function copyTextToClipboard(text) {
+        async function copyTextToClipboard(text, fallbackTextarea) {
           if (navigator.clipboard && window.isSecureContext) {
             try {
               await navigator.clipboard.writeText(text);
               return true;
             } catch (e) {}
           }
+          const targetBox = fallbackTextarea || modalShareTextarea;
+          if (!targetBox) return false;
           try {
-            const prevReadOnly = modalShareTextarea.readOnly;
-            modalShareTextarea.readOnly = false;
-            modalShareTextarea.value = text;
-            modalShareTextarea.focus();
-            modalShareTextarea.select();
-            modalShareTextarea.setSelectionRange(0, text.length);
+            const prevReadOnly = targetBox.readOnly;
+            targetBox.readOnly = false;
+            targetBox.value = text;
+            targetBox.focus();
+            targetBox.select();
+            targetBox.setSelectionRange(0, text.length);
             const ok = document.execCommand("copy");
-            modalShareTextarea.readOnly = prevReadOnly;
+            targetBox.readOnly = prevReadOnly;
             return ok;
           } catch (e) {
             return false;
@@ -3063,12 +3763,46 @@
           }
         }
 
+        async function triggerNewArrivalsShare() {
+          if (!arrivalsSharePanel || !arrivalsShareTextarea) return;
+          const shareText = buildNewArrivalsShareCopy();
+          arrivalsShareTextarea.value = shareText;
+          arrivalsSharePanel.classList.add("is-open");
+          const copied = await copyTextToClipboard(shareText, arrivalsShareTextarea);
+          if (copied) {
+            arrivalsShareStatus.textContent = "已复制到剪贴板";
+            showToast("NEW DROPS SHARE", "本期 6 张上新专辑名称与网站链接已复制，快去微信群分享！");
+          } else {
+            arrivalsShareStatus.textContent = "请长按下方文案复制";
+            showToast("SHARE LINK", "已生成上新合集文案，长按下方文本框即可全选复制。");
+          }
+        }
+
+        if (arrivalsShareBtn) {
+          arrivalsShareBtn.addEventListener("click", triggerNewArrivalsShare);
+        }
+        if (arrivalsShareCopyBtn) {
+          arrivalsShareCopyBtn.addEventListener("click", triggerNewArrivalsShare);
+        }
+        if (arrivalsShareCloseBtn && arrivalsSharePanel) {
+          arrivalsShareCloseBtn.addEventListener("click", () => {
+            arrivalsSharePanel.classList.remove("is-open");
+          });
+        }
+        if (arrivalsShareTextarea) {
+          arrivalsShareTextarea.addEventListener("click", function () {
+            this.select();
+          });
+        }
+
         document.getElementById("random-album-btn").addEventListener("click", openRandomAlbum);
         document.getElementById("hero-random-btn").addEventListener("click", openRandomAlbum);
         window.addEventListener("popstate", openAlbumFromUrl);
         window.addEventListener("hashchange", openAlbumFromUrl);
 
         /* 初始化渲染 */
+        renderNewArrivals();
+        initArrivalsAutoScroll();
         renderCatalog("all");
         renderTour();
         renderMerch();
