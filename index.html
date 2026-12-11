@@ -2439,7 +2439,7 @@
           <div class="hero-metrics-strip tabular-nums" aria-label="厂牌统计数据">
             <div class="metric-cell">
               <span class="metric-label">CATALOG RELEASES</span>
-              <span class="metric-value" id="metric-album-count">32 张馆藏大碟</span>
+              <span class="metric-value" id="metric-album-count">33 张馆藏大碟</span>
             </div>
             <div class="metric-cell">
               <span class="metric-label">SWEETNESS INDEX</span>
@@ -3456,12 +3456,36 @@
             { title: "03. Chanel & Shaxian (奢华与沙县的辩证法)", time: "03:45" },
             { title: "04. Fur Coat in Fridge (穿貂进冷藏室)", time: "04:02" }
           ]
+        },
+        {
+          id: "YZG-033",
+          category: "special",
+          status: "孤单暴富",
+          hot: true,
+          // 原曲：Nayina (那艺娜) - 《三万孤单》(2026)
+          coverImage: "/assets/aistudio/yzg-033-sanwan-gudan.png",
+          originalImage: "",
+          title: "三万孤单 (Thirty Thousand Coconut Lonely)",
+          artist: "Nayina Ye / 那艺娜·叶 (原版: Nayina《三万孤单》)",
+          sweetness: "三万天孤单全糖",
+          bpm: "122 BPM",
+          format: "180g 翼装钞票雨彩胶",
+          duration: "33:33",
+          xrayNote: "粉色齐肩发与黑墨镜纹丝不动 · 翼状裙摆已展开至最大翼展，钞票自动避开面部",
+          review:
+            "恶搞致敬华语顶流抽象天后 Nayina（那艺娜）2026 年 EP 二单《三万孤单》。人生不过三万天，主理人顶着粉色齐肩发与黑墨镜，身披展开如蝠翼的黑色抹胸裙，在纷飞的钞票雨中仰头凝视天花板——越长大越孤单，越孤单越勇敢，一个人守着冰箱吃椰汁糕，也算是地久天长。",
+          tracks: [
+            { title: "01. 三万孤单（人生不过三万天版）", time: "03:33" },
+            { title: "02. 越孤单越勇敢（冰箱独处版）", time: "03:21" },
+            { title: "03. 我自己也可以爱（谁说老了不可爱）", time: "03:47" },
+            { title: "04. 一个人也算是地久天长（椰汁糕陪伴版）", time: "04:05" }
+          ]
         }
       ];
 
-      /* 本期顶部「专辑上新」展示清单（对应本次新增的 6 张专辑编号） */
+      /* 本期顶部「专辑上新」展示清单（YZG-033 置顶，保留最近 5 张） */
       const NEW_ARRIVAL_IDS = [
-        "YZG-027",
+        "YZG-033",
         "YZG-028",
         "YZG-029",
         "YZG-030",
