@@ -1236,7 +1236,147 @@
       }
 
       /* ---------------------------------------------------------------------
-         9. FOOTER
+         9. BRAND ENDORSEMENTS SECTION
+         宣传图统一 9:16 竖比例：首页卡片居中裁剪适应，点开详情按宽度看原图
+         --------------------------------------------------------------------- */
+      .endorsement-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 768px) {
+        .endorsement-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+      }
+
+      .endorsement-card {
+        border: 1px solid var(--border-strong-dark);
+        background-color: var(--surface-cream);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .endorsement-visual {
+        aspect-ratio: 9 / 16;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-strong-dark);
+        background-color: var(--bg-cream);
+        cursor: pointer;
+        padding: 0;
+        display: block;
+        width: 100%;
+      }
+
+      .endorsement-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .endorsement-body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .endorsement-sku {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted-dark);
+      }
+
+      .endorsement-brand {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .endorsement-original {
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--ink-muted-dark);
+        white-space: nowrap;
+      }
+
+      .endorsement-role {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .endorsement-slogan {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .endorsement-desc {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-muted-dark);
+        flex: 1;
+      }
+
+      .endorsement-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-dark);
+      }
+
+      .endorsement-period {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-dark);
+      }
+
+      .endorsement-disclaimer {
+        margin: 20px 0 0 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted-dark);
+      }
+
+      .endorsement-sheet {
+        max-width: 640px;
+      }
+
+      .endorsement-modal-img-wrap {
+        background-color: var(--bg-black);
+      }
+
+      .endorsement-modal-img-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .endorsement-modal-body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .endorsement-modal-desc {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-muted-light);
+      }
+
+      /* ---------------------------------------------------------------------
+         10. FOOTER
          --------------------------------------------------------------------- */
       .site-footer {
         background-color: var(--bg-black);
@@ -2308,6 +2448,7 @@
           <a href="#manifesto" class="nav-link">宣言</a>
           <a href="#tour" class="nav-link">巡演</a>
           <a href="#merch" class="nav-link">周边</a>
+          <a href="#endorsements" class="nav-link">代言</a>
         </nav>
         <button type="button" class="header-cta" id="random-album-btn">随机抽一张</button>
       </div>
@@ -2539,6 +2680,21 @@
           <div class="merch-grid" id="merch-grid"></div>
         </div>
       </section>
+
+      <!-- 7. BRAND ENDORSEMENTS SECTION -->
+      <section id="endorsements" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-index tabular-nums">05 / BRAND ENDORSEMENTS</span>
+              <h2 class="section-title">品牌代言 · ENDORSED BY COCONUT</h2>
+            </div>
+          </div>
+
+          <div class="endorsement-grid" id="endorsement-grid"></div>
+          <p class="endorsement-disclaimer">※ 本模块所有代言均为群友恶搞，未获品牌方授权，代言费为零。品牌名均已椰汁化，括号内为原品牌。</p>
+        </div>
+      </section>
     </main>
 
     <!-- 7. FOOTER -->
@@ -2643,6 +2799,29 @@
             <button type="button" class="btn-brutal btn-brutal-primary" id="poster-book-btn" style="border-color: var(--accent-lime); background-color: var(--accent-lime); color: var(--ink-black);">
               立即预约抢座
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENDORSEMENT DETAIL MODAL: 按宽度查看宣传图原图 -->
+    <div class="modal-backdrop" id="endorsement-modal" role="dialog" aria-modal="true" aria-labelledby="endorsement-modal-title">
+      <div class="modal-sheet endorsement-sheet">
+        <div class="modal-topbar">
+          <span class="modal-cat-label tabular-nums" id="endorsement-modal-title">ENDORSEMENT // 品牌代言</span>
+          <button type="button" class="modal-icon-btn modal-close-btn" id="endorsement-close-btn" aria-label="关闭代言详情">✕</button>
+        </div>
+        <div class="endorsement-modal-img-wrap">
+          <img id="endorsement-modal-img" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="endorsement-modal-body">
+          <h3 class="endorsement-brand" id="endorsement-modal-brand"></h3>
+          <p class="endorsement-role" id="endorsement-modal-role"></p>
+          <p class="endorsement-slogan" id="endorsement-modal-slogan"></p>
+          <p class="endorsement-modal-desc" id="endorsement-modal-desc"></p>
+          <div class="endorsement-footer">
+            <span class="endorsement-period tabular-nums" id="endorsement-modal-period"></span>
+            <button type="button" class="btn-brutal btn-brutal-primary" id="endorsement-fee-btn">查收代言费</button>
           </div>
         </div>
       </div>
@@ -3618,6 +3797,22 @@
         }
       ];
 
+      /* 品牌代言数据：品牌名须椰汁化并括号标注原品牌；宣传图统一 9:16 竖比例，
+         首页卡片居中裁剪适应，点开详情按宽度查看原图。新增代言只追加条目与图片。 */
+      const ENDORSEMENTS = [
+        {
+          id: "ENDO-01",
+          brand: "霸王椰姬 CHABEE",
+          originalBrand: "霸王茶姬",
+          role: "全球椰奶代言人",
+          slogan: "原叶鲜椰汁 · 真想杯茶舍",
+          period: "2026 – 至今",
+          image: "/assets/aistudio/endo-01-chabee.jpg",
+          desc: "身着红色蒙古袍立于草原中央，双手各托一杯，气场压过地平线。代言合同签在冰箱门上，代言费以椰汁糕形式全额结算，存放在冷藏室第二层。",
+          toastMsg: "[ENDORSEMENT] 代言费已以椰汁糕形式全额到账，请于 4°C 环境下查收。"
+        }
+      ];
+
       /* 试听按钮点击随机报错文案 */
       const PLAY_SPOOF_ERRORS = [
         { code: "ERROR 403", msg: "您的手机扬声器配不上本专辑的 24-bit 椰奶无损音质。" },
@@ -3643,6 +3838,17 @@
         const arrivalsShareCloseBtn = document.getElementById("arrivals-share-close-btn");
         const tourList = document.getElementById("tour-list");
         const merchGrid = document.getElementById("merch-grid");
+        const endorsementGrid = document.getElementById("endorsement-grid");
+        const endorsementModalEl = document.getElementById("endorsement-modal");
+        const endorsementModalTitle = document.getElementById("endorsement-modal-title");
+        const endorsementModalImg = document.getElementById("endorsement-modal-img");
+        const endorsementModalBrand = document.getElementById("endorsement-modal-brand");
+        const endorsementModalRole = document.getElementById("endorsement-modal-role");
+        const endorsementModalSlogan = document.getElementById("endorsement-modal-slogan");
+        const endorsementModalDesc = document.getElementById("endorsement-modal-desc");
+        const endorsementModalPeriod = document.getElementById("endorsement-modal-period");
+        const endorsementCloseBtn = document.getElementById("endorsement-close-btn");
+        const endorsementFeeBtn = document.getElementById("endorsement-fee-btn");
         const filterBtns = document.querySelectorAll(".filter-btn");
         const metricCountEl = document.getElementById("metric-album-count");
 
@@ -4059,6 +4265,64 @@
           });
         }
 
+        let activeEndorsementToast = "";
+
+        function openEndorsementModal(item) {
+          endorsementModalTitle.textContent = `${item.id} // ${item.brand}（原品牌：${item.originalBrand}）`;
+          endorsementModalImg.src = item.image;
+          endorsementModalImg.alt = `${item.brand}（原品牌：${item.originalBrand}）宣传图`;
+          endorsementModalBrand.innerHTML = `${escapeXml(item.brand)} <span class="endorsement-original">（原品牌：${escapeXml(item.originalBrand)}）</span>`;
+          endorsementModalRole.textContent = item.role;
+          endorsementModalSlogan.textContent = item.slogan;
+          endorsementModalDesc.textContent = item.desc;
+          endorsementModalPeriod.textContent = item.period;
+          activeEndorsementToast = item.toastMsg;
+          endorsementModalEl.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeEndorsementModal() {
+          endorsementModalEl.classList.remove("is-open");
+          if (!modalEl.classList.contains("is-open") && !posterModalEl.classList.contains("is-open")) {
+            document.body.style.overflow = "";
+          }
+        }
+
+        endorsementCloseBtn.addEventListener("click", closeEndorsementModal);
+        endorsementModalEl.addEventListener("click", (e) => {
+          if (e.target === endorsementModalEl) closeEndorsementModal();
+        });
+        endorsementFeeBtn.addEventListener("click", () => {
+          showToast("ENDORSEMENT", activeEndorsementToast || "代言费为零。");
+        });
+
+        function renderEndorsements() {
+          endorsementGrid.innerHTML = "";
+          ENDORSEMENTS.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "endorsement-card";
+            card.innerHTML = `
+              <button type="button" class="endorsement-visual" aria-label="查看${escapeXml(item.brand)}代言大片">
+                <img src="${escapeXml(item.image)}" alt="${escapeXml(item.brand)}（原品牌：${escapeXml(item.originalBrand)}）宣传图" loading="lazy" referrerpolicy="no-referrer" />
+              </button>
+              <div class="endorsement-body">
+                <span class="endorsement-sku tabular-nums">${escapeXml(item.id)} // BRAND ENDORSEMENT</span>
+                <h3 class="endorsement-brand">${escapeXml(item.brand)} <span class="endorsement-original">（原品牌：${escapeXml(item.originalBrand)}）</span></h3>
+                <p class="endorsement-role">${escapeXml(item.role)}</p>
+                <p class="endorsement-slogan">${escapeXml(item.slogan)}</p>
+                <p class="endorsement-desc">${escapeXml(item.desc)}</p>
+                <div class="endorsement-footer">
+                  <span class="endorsement-period tabular-nums">${escapeXml(item.period)}</span>
+                  <button type="button" class="btn-brutal btn-brutal-primary">查看代言大片</button>
+                </div>
+              </div>
+            `;
+            card.querySelector(".endorsement-visual").addEventListener("click", () => openEndorsementModal(item));
+            card.querySelector(".endorsement-footer button").addEventListener("click", () => openEndorsementModal(item));
+            endorsementGrid.appendChild(card);
+          });
+        }
+
         function buildShareUrl(albumId) {
           try {
             const url = new URL(window.location.href);
@@ -4239,6 +4503,10 @@
         });
 
         document.addEventListener("keydown", (e) => {
+          if (endorsementModalEl.classList.contains("is-open")) {
+            if (e.key === "Escape") closeEndorsementModal();
+            return;
+          }
           if (posterModalEl.classList.contains("is-open")) {
             if (e.key === "Escape") closePosterModal();
             return;
@@ -5433,6 +5701,7 @@
         renderCatalog("all");
         renderTour();
         renderMerch();
+        renderEndorsements();
         handleRouteChange();
       })();
     </script>
