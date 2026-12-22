@@ -1,1 +1,140 @@
 @import "tailwindcss";
+
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(18px, 110vh, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmas-danmaku-slide {
+  0% {
+    transform: translate3d(105%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-135%, 0, 0);
+  }
+}
+
+@keyframes xmas-vinyl-sway {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes xmas-bulb-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes xmas-gift-wobble {
+  0% { transform: scale(1) rotate(0deg); }
+  18% { transform: scale(1.16, 0.86) rotate(-10deg); }
+  36% { transform: scale(0.9, 1.15) rotate(10deg); }
+  54% { transform: scale(1.12, 0.9) rotate(-8deg); }
+  72% { transform: scale(0.95, 1.08) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes xmas-pop-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes xmas-rank-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.16) rotate(-4deg); }
+  70% { transform: scale(0.96) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.xmas-paper-bg {
+  background-color: #FAFAFA;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(204, 255, 0, 0.14) 1.5px, transparent 1.5px);
+  background-size: 22px 22px, 44px 44px;
+  background-position: 0 0, 11px 11px;
+}
+
+.xmas-doodle-shadow {
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.xmas-doodle-shadow-lg {
+  box-shadow: 5px 5px 0 #111111;
+}
+
+.xmas-doodle-shadow-sm {
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.xmas-snow-flake {
+  animation: xmas-snow-fall var(--snow-dur, 12s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.xmas-danmaku-item {
+  animation: xmas-danmaku-slide var(--dm-dur, 15s) linear infinite;
+  animation-delay: var(--dm-delay, 0s);
+  will-change: transform;
+}
+
+.xmas-vinyl-ornament {
+  transform-origin: 50% 0%;
+  animation: xmas-vinyl-sway 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.xmas-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-bulb-twinkle 1.8s ease-in-out infinite;
+}
+
+.xmas-gift-shaking {
+  animation: xmas-gift-wobble 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.xmas-pop-in {
+  animation: xmas-pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.xmas-rank-bump {
+  animation: xmas-rank-bump 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-flake,
+  .xmas-danmaku-item,
+  .xmas-vinyl-ornament,
+  .xmas-bulb {
+    animation: none !important;
+  }
+}

@@ -80,12 +80,13 @@
         max-width: 100%;
       }
 
-      button, a {
+      body:not(.is-xmas-route) button,
+      body:not(.is-xmas-route) a {
         color: inherit;
         font-family: inherit;
       }
 
-      button {
+      body:not(.is-xmas-route) button {
         cursor: pointer;
         border: none;
         background: none;
@@ -1978,6 +1979,57 @@
         font-weight: 700;
       }
 
+      .nav-link--xmas {
+        color: #FF4D5A;
+        font-weight: 700;
+      }
+
+      body.is-xmas-route > *:not(#xmas-2026-root) {
+        display: none !important;
+      }
+
+      .xmas-home-banner {
+        background-color: #FAFAFA;
+        color: #111111;
+        border-bottom: 2px solid #0B0B0B;
+        padding: 10px 0;
+      }
+
+      .xmas-home-banner-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .xmas-home-banner-text {
+        font-size: 13px;
+        font-weight: 700;
+        color: #111111;
+      }
+
+      .xmas-home-banner-cta {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        background-color: #CCFF00;
+        color: #111111;
+        border: 2px solid #111111;
+        box-shadow: 2px 2px 0 #111111;
+        padding: 7px 14px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .xmas-home-banner-cta:hover {
+        background-color: #FFF099;
+      }
+
       .wrapped-view {
         position: fixed;
         inset: 0;
@@ -2442,6 +2494,7 @@
       <div class="container header-inner">
         <a href="#top" class="brand-wordmark">YZG REC.®</a>
         <nav class="header-nav" aria-label="主导航">
+          <a href="/xmas" class="nav-link nav-link--xmas" data-xmas-link>2026圣诞树</a>
           <a href="/2026" class="nav-link nav-link--wrapped" data-wrapped-link>2026总结</a>
           <a href="#new-arrivals" class="nav-link">上新</a>
           <a href="#catalog" class="nav-link">目录</a>
@@ -2459,6 +2512,18 @@
       <div class="marquee-track">
         <span class="marquee-item">NOW STREAMING: 椰汁糕 2026 春季限定精选 /// 专注冷冻甜品声学二十年 /// 谨防假冒 /// 冰箱冷藏室第二层直出 /// 群友未经授权全员入驻 ///</span>
         <span class="marquee-item" aria-hidden="true">NOW STREAMING: 椰汁糕 2026 春季限定精选 /// 专注冷冻甜品声学二十年 /// 谨防假冒 /// 冰箱冷藏室第二层直出 /// 群友未经授权全员入驻 ///</span>
+      </div>
+    </div>
+
+    <!-- 2026 圣诞活动直达条 -->
+    <div class="xmas-home-banner" aria-label="2026 圣诞特别活动">
+      <div class="container xmas-home-banner-inner">
+        <span class="xmas-home-banner-text">
+          2026 圣诞限定活动开启 · 投票堆 Top 10 专辑圣诞树、发弹幕、拆百万黑魂礼盒，生成微信长按分享海报
+        </span>
+        <a href="/xmas" class="xmas-home-banner-cta" data-xmas-link>
+          进入 2026 圣诞树活动 →
+        </a>
       </div>
     </div>
 
@@ -2536,6 +2601,7 @@
                 </p>
                 <div class="hero-actions">
                   <a href="#catalog" class="btn-brutal btn-brutal-primary">浏览发行目录</a>
+                  <a href="/xmas" class="btn-brutal btn-brutal-secondary" data-xmas-link>2026 圣诞树活动 ↗</a>
                   <button type="button" class="btn-brutal btn-brutal-secondary" id="hero-random-btn">随机盲盒试听</button>
                   <a href="/2026" class="btn-brutal btn-brutal-secondary" data-wrapped-link>2026 年度总结 ↗</a>
                 </div>
@@ -5729,5 +5795,9 @@
         handleRouteChange();
       })();
     </script>
+
+    <!-- 2026 圣诞活动 H5 独立挂载容器 (/xmas) -->
+    <div id="xmas-2026-root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

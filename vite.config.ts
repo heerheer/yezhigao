@@ -27,9 +27,11 @@ export default defineConfig(() => {
           }
           const rootHtml = path.join(distDir, 'index.html');
           if (fs.existsSync(rootHtml)) {
-            const route2026Dir = path.join(distDir, '2026');
-            fs.mkdirSync(route2026Dir, {recursive: true});
-            fs.copyFileSync(rootHtml, path.join(route2026Dir, 'index.html'));
+            for (const subRoute of ['2026', 'xmas']) {
+              const subDir = path.join(distDir, subRoute);
+              fs.mkdirSync(subDir, {recursive: true});
+              fs.copyFileSync(rootHtml, path.join(subDir, 'index.html'));
+            }
           }
         },
       },
