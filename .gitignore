@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  

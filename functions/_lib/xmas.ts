@@ -70,7 +70,32 @@ export function handleError(error: unknown, headers: HeadersInit = {}): Response
     return jsonResponse({ error: error.message }, error.status, headers);
   }
   console.error('Xmas Edge Function failed:', error);
-  return jsonResponse({ error: '活动服务暂时不可用' }, 502, headers);
+  const message = error instanceof Error ? error.message : String(error);
+  const stackLines =
+    error instanceof Error && error.stack
+      ? error.stack
+          .split('\n')
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .slice(0, 6)
+      : [];
+  const location = stackLines.find((line) => line.startsWith('at ')) ?? null;
+  const upstreamStatus =
+    error instanceof Error && 'status' in error && typeof (error as { status?: unknown }).status === 'number'
+      ? (error as { status: number }).status
+      : undefined;
+
+  return jsonResponse(
+    {
+      error: '活动服务暂时不可用',
+      detail: message,
+      ...(upstreamStatus !== undefined ? { upstreamStatus } : {}),
+      location,
+      stack: stackLines,
+    },
+    502,
+    headers
+  );
 }
 
 export async function readJsonBody(request: Request): Promise<Record<string, unknown>> {
@@ -304,16 +329,35 @@ export async function findVote(
 }
 
 export async function countAlbumVotes(env: EdgeEnvironment): Promise<Record<string, number>> {
-  const counts = await Promise.all(
-    XMAS_ALBUM_IDS.map(async (albumId) => {
-      const result = await pocketBaseRequest<PocketBaseList<PocketBaseRecord>>(
-        env,
-        recordsUrl('xmas_votes', `albumId = "${escapePocketBaseFilter(albumId)}"`, 'perPage=1')
-      );
-      return [albumId, result.totalItems] as const;
-    })
+  const counts: Record<string, number> = Object.fromEntries(
+    XMAS_ALBUM_IDS.map((albumId) => [albumId, 0])
   );
-  return Object.fromEntries(counts);
+  const perPage = 500;
+  let page = 1;
+
+  while (true) {
+    const query = new URLSearchParams({
+      page: String(page),
+      perPage: String(perPage),
+      fields: 'albumId',
+      skipTotal: '1',
+    });
+    const result = await pocketBaseRequest<PocketBaseList<Pick<PocketBaseRecord, 'albumId'>>>(
+      env,
+      `/api/collections/xmas_votes/records?${query}`
+    );
+    for (const item of result.items) {
+      if (item.albumId && Object.prototype.hasOwnProperty.call(counts, item.albumId)) {
+        counts[item.albumId] += 1;
+      }
+    }
+    if (result.items.length < perPage) {
+      break;
+    }
+    page += 1;
+  }
+
+  return counts;
 }
 
 export async function findLatestDanmakuForDevice(
