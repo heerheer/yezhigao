@@ -309,12 +309,15 @@ export async function pocketBaseRequest<T>(
   return responseBody as T;
 }
 
-function recordsUrl(collection: string, filter: string, options = ''): string {
-  const query = new URLSearchParams({ filter });
-  for (const [key, value] of new URLSearchParams(options)) {
-    query.set(key, value);
-  }
-  return `/api/collections/${collection}/records?${query}`;
+function recordsUrl(
+  collection: string,
+  filter: string,
+  options: Record<string, string> = {}
+): string {
+  const params = Object.entries({ filter, ...options })
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+    .join('&');
+  return `/api/collections/${collection}/records?${params}`;
 }
 
 export async function findVote(
@@ -323,7 +326,9 @@ export async function findVote(
 ): Promise<PocketBaseRecord | null> {
   const result = await pocketBaseRequest<PocketBaseList<PocketBaseRecord>>(
     env,
-    recordsUrl('xmas_votes', `deviceFingerprint = "${escapePocketBaseFilter(fingerprint)}"`, 'perPage=1')
+    recordsUrl('xmas_votes', `deviceFingerprint = "${escapePocketBaseFilter(fingerprint)}"`, {
+      perPage: '1',
+    })
   );
   return result.items[0] ?? null;
 }
@@ -369,7 +374,7 @@ export async function findLatestDanmakuForDevice(
     recordsUrl(
       'xmas_danmaku',
       `deviceFingerprint = "${escapePocketBaseFilter(fingerprint)}"`,
-      'sort=-created&perPage=1'
+      { sort: '-created', perPage: '1' }
     )
   );
   return result.items[0] ?? null;
