@@ -194,7 +194,7 @@ export const AlbumPyramidTree: React.FC<AlbumPyramidTreeProps> = ({
         ))}
       </div>
 
-      {/* 缠绕在圣诞树上的彩色灯串 SVG 覆盖层（不阻挡点击） */}
+      {/* 缠绕在椰诞树上的彩色灯串 SVG 覆盖层（不阻挡点击） */}
       <svg
         className="pointer-events-none absolute inset-0 w-full h-full z-20"
         viewBox="0 0 360 390"

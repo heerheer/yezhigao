@@ -72,10 +72,10 @@ export const PosterShareModal: React.FC<PosterShareModalProps> = ({
 
   const handleCopyShareText = async () => {
     const albumNote = myVotedAlbum
-      ? `我已把圣诞唯一一票投给《${myVotedAlbum.shortTitle}》！`
-      : `《${topTen[0]?.shortTitle || '三万孤单'}》正在卫冕圣诞树顶！`;
+      ? `我已把椰诞唯一一票投给《${myVotedAlbum.shortTitle}》！`
+      : `《${topTen[0]?.shortTitle || '三万孤单'}》正在卫冕椰诞树顶！`;
     const blessingNote = myBlessing ? `我的祝福：「${myBlessing.text}」` : '';
-    const copyText = `椰汁糕唱片 2026 圣诞树活动来啦！${albumNote}${blessingNote} 快来投票、发弹幕、拆百万黑魂礼盒：${shareUrl}`;
+    const copyText = `椰汁糕唱片 2026 椰诞树活动来啦！${albumNote}${blessingNote} 快来投票、发弹幕、拆百万黑魂礼盒：${shareUrl}`;
 
     try {
       await navigator.clipboard.writeText(copyText);
@@ -143,7 +143,7 @@ export const PosterShareModal: React.FC<PosterShareModalProps> = ({
                 id="xmas-poster-modal-title"
                 className="text-lg font-black tracking-tight"
               >
-                微信分享海报 / 圣诞贺卡
+                微信分享海报 / 椰诞贺卡
               </h2>
               <p className="text-xs text-[#555555]">
                 内含 ye.realme.top/xmas 扫码二维码
@@ -170,7 +170,7 @@ export const PosterShareModal: React.FC<PosterShareModalProps> = ({
                   : 'text-[#444444] hover:text-[#111111]'
               }`}
             >
-              全景圣诞树榜单版
+              全景椰诞树榜单版
             </button>
             <button
               type="button"
@@ -195,7 +195,7 @@ export const PosterShareModal: React.FC<PosterShareModalProps> = ({
             {loading && (
               <div className="flex flex-col items-center gap-2 text-xs font-bold text-[#555555]">
                 <Loader2 className="w-6 h-6 animate-spin text-[#111111]" />
-                <span>正在压制 2026 圣诞海报…</span>
+                <span>正在压制 2026 椰诞海报…</span>
               </div>
             )}
 
@@ -218,8 +218,8 @@ export const PosterShareModal: React.FC<PosterShareModalProps> = ({
                 src={posterDataUrl}
                 alt={
                   template === 'tree'
-                    ? '2026 椰汁糕唱片圣诞树 Top 10 活动分享海报（长按保存转发）'
-                    : '2026 椰汁糕唱片个人圣诞祝福贺卡（长按保存转发）'
+                    ? '2026 椰汁糕唱片椰诞树 Top 10 活动分享海报（长按保存转发）'
+                    : '2026 椰汁糕唱片个人椰诞祝福贺卡（长按保存转发）'
                 }
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain block"

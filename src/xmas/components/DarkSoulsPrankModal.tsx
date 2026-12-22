@@ -37,7 +37,7 @@ export const DarkSoulsPrankModal: React.FC<DarkSoulsPrankModalProps> = ({
           <div className="flex items-center gap-2 min-w-0">
             <Flame className="w-4 h-4 text-[#CCFF00] shrink-0" />
             <span className="font-mono text-xs font-black tracking-wider truncate">
-              POIZON × DARK SOULS 圣诞特供
+              POIZON × DARK SOULS 椰诞特供
             </span>
           </div>
           <button
@@ -113,7 +113,7 @@ export const DarkSoulsPrankModal: React.FC<DarkSoulsPrankModalProps> = ({
               onClick={onClose}
               className="w-full min-h-[44px] inline-flex items-center justify-center rounded-2xl border-2 border-[#111111] bg-white px-4 text-xs font-black text-[#111111] whitespace-nowrap hover:bg-[#F3F4F6] transition-colors"
             >
-              含泪签收（继续逛圣诞树）
+              含泪签收（继续逛椰诞树）
             </button>
           </div>
         </div>

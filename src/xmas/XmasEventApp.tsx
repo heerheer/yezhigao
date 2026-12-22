@@ -173,7 +173,7 @@ export const XmasEventApp: React.FC<XmasEventAppProps> = ({ onExit }) => {
         xmasSound.playDanmakuSend();
         setDanmakuVisible(true);
         setBlessingDrawerOpen(false);
-        showToast('祝福弹幕已发射上圣诞树！', '生成贺卡', () =>
+        showToast('祝福弹幕已发射上椰诞树！', '生成贺卡', () =>
           setPosterModalOpen(true)
         );
       } else {
@@ -217,7 +217,7 @@ export const XmasEventApp: React.FC<XmasEventAppProps> = ({ onExit }) => {
 
           <div className="min-w-0 text-center">
             <h1 className="truncate text-sm sm:text-base font-black tracking-tight text-[#111111]">
-              椰汁糕 2026 圣诞树
+              椰汁糕 2026 椰诞树
             </h1>
           </div>
 
@@ -300,13 +300,13 @@ export const XmasEventApp: React.FC<XmasEventAppProps> = ({ onExit }) => {
         ) : !state ? (
           <div className="mx-auto my-16 flex flex-col items-center gap-3 text-xs font-bold text-[#555555]">
             <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#111111] border-t-[#CCFF00]" />
-            <span>正在从 4°C 冷藏室搬出圣诞树…</span>
+            <span>正在从 4°C 冷藏室搬出椰诞树…</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* 左侧/移动端主舞台：手稿圣诞树 + 弹幕 + 礼盒堆 */}
+            {/* 左侧/移动端主舞台：手稿椰诞树 + 弹幕 + 礼盒堆 */}
             <section
-              aria-label="Top 10 专辑圣诞树互动主舞台"
+              aria-label="Top 10 专辑椰诞树互动主舞台"
               className="lg:col-span-7 relative overflow-hidden rounded-[28px] border-[3px] border-[#111111] bg-[#FAFAFA] px-2.5 pt-3.5 pb-4 sm:px-6 sm:pt-5 sm:pb-6"
               style={{ boxShadow: '5px 5px 0 #111111' }}
             >
@@ -319,7 +319,7 @@ export const XmasEventApp: React.FC<XmasEventAppProps> = ({ onExit }) => {
                   ye.realme.top/xmas · 16 选 1 实时排榜 · 累计 {state.totalVotes} 票
                 </p>
                 <p className="mt-0.5 text-xs sm:text-sm font-black text-[#111111]">
-                  扫码选出你的最爱恶搞专辑，把 TA 顶上圣诞树尖
+                  扫码选出你的最爱恶搞专辑，把 TA 顶上椰诞树尖
                 </p>
               </div>
 
@@ -382,7 +382,7 @@ export const XmasEventApp: React.FC<XmasEventAppProps> = ({ onExit }) => {
                   style={{ boxShadow: '3px 3px 0 #FF2E3B' }}
                 >
                   <QrCode className="w-4 h-4 shrink-0" />
-                  <span>生成圣诞海报</span>
+                  <span>生成椰诞海报</span>
                 </button>
               </div>
             </section>
@@ -400,7 +400,7 @@ export const XmasEventApp: React.FC<XmasEventAppProps> = ({ onExit }) => {
                       LIVE TOP 10 · 实时上树榜
                     </p>
                     <h2 className="text-lg font-black tracking-tight text-[#111111]">
-                      当前圣诞树排位
+                      当前椰诞树排位
                     </h2>
                   </div>
                   <button

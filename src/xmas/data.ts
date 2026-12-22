@@ -6,7 +6,7 @@ export const POIZON_DARKSOULS_IMAGE =
 
 /**
  * 16 张精选自 ye.realme.top 真实发行目录的恶搞候选专辑
- * 《三万孤单》初始登顶圣诞树尖（#1），其余 15 张票数贴近以便投票即时改写 Top 10 排位
+ * 《三万孤单》初始登顶椰诞树尖（#1），其余 15 张票数贴近以便投票即时改写 Top 10 排位
  */
 export const XMAS_CANDIDATE_ALBUMS: XmasAlbumBase[] = [
   {
@@ -22,8 +22,8 @@ export const XMAS_CANDIDATE_ALBUMS: XmasAlbumBase[] = [
   },
   {
     id: 'YZG-026',
-    title: 'Merry Christmas (牛马圣诞：正在解冻中)',
-    shortTitle: '牛马圣诞',
+    title: 'Merry Christmas (牛马椰诞：正在解冻中)',
+    shortTitle: '牛马椰诞',
     artist: 'Mariah Ye / 玛丽亚·叶',
     coverImage: '/assets/aistudio/db6d3bf6f9f87f9a41b8e39393e6f0c0_2c85b7eb.png',
     status: '正在解冻',
@@ -33,11 +33,11 @@ export const XMAS_CANDIDATE_ALBUMS: XmasAlbumBase[] = [
   },
   {
     id: 'YZG-010',
-    title: 'XMAS AT TRUELOVE (真爱餐吧圣诞夜)',
-    shortTitle: '真爱餐吧圣诞夜',
+    title: 'XMAS AT TRUELOVE (真爱餐吧椰诞夜)',
+    shortTitle: '真爱餐吧椰诞夜',
     artist: 'YEZHIGAO ALL-STARS (全员叶志豪)',
     coverImage: '/assets/aistudio/mmexport1796698082473_1a0f7f00.jpg',
-    status: '圣诞限定',
+    status: '椰诞限定',
     sweetness: '全员半糖',
     leadTrack: '01. 我和我自己和我的四个分身',
     initialVotes: 268,
@@ -188,7 +188,7 @@ export const XMAS_CANDIDATE_ALBUMS: XmasAlbumBase[] = [
 ];
 
 /**
- * 圣诞树 10 个槽位的视觉样式配置（严格还原草图 1 + 1 + 2 + 3 + 3 金字塔结构与粉/黄/薄荷拼贴贴纸底色）
+ * 椰诞树 10 个槽位的视觉样式配置（严格还原草图 1 + 1 + 2 + 3 + 3 金字塔结构与粉/黄/薄荷拼贴贴纸底色）
  */
 export interface TreeSlotVisual {
   rank: number;
@@ -218,7 +218,7 @@ export const TREE_SLOT_VISUALS: TreeSlotVisual[] = [
 export const AVATAR_PRESETS: AvatarPreset[] = [
   { id: 'coconut', label: '椰汁糕', bgColor: '#CCFF00', accentColor: '#111111' },
   { id: 'vinyl', label: '黑胶仔', bgColor: '#FF85B3', accentColor: '#111111' },
-  { id: 'reindeer', label: '圣诞鹿', bgColor: '#FFF099', accentColor: '#D92638' },
+  { id: 'reindeer', label: '椰诞鹿', bgColor: '#FFF099', accentColor: '#D92638' },
   { id: 'pony', label: '小马驹', bgColor: '#FFC2D1', accentColor: '#7C3AED' },
   { id: 'knight', label: '传火人', bgColor: '#1BA9B5', accentColor: '#111111' },
   { id: 'cat', label: '墨镜猫', bgColor: '#B2F5C8', accentColor: '#111111' },
@@ -252,7 +252,7 @@ export const SEED_DANMAKU: XmasDanmaku[] = [
     id: 'dm-seed-4',
     nickname: '传火失败的群友',
     avatarId: 'knight',
-    text: '谁把我的圣诞礼盒换成黑魂了啊喂！',
+    text: '谁把我的椰诞礼盒换成黑魂了啊喂！',
     createdAt: 1766400180000,
   },
   {
@@ -273,21 +273,21 @@ export const SEED_DANMAKU: XmasDanmaku[] = [
     id: 'dm-seed-7',
     nickname: '真爱餐吧服务员',
     avatarId: 'shaxian',
-    text: '平安夜听《牛马圣诞》直接回血 100%',
+    text: '平安夜听《牛马椰诞》直接回血 100%',
     createdAt: 1766400360000,
   },
   {
     id: 'dm-seed-8',
     nickname: '4°C 恒温乐评人',
     avatarId: 'fridge',
-    text: '圣诞快乐！明年继续产出顶级精神食粮',
+    text: '椰诞快乐！明年继续产出顶级精神食粮',
     createdAt: 1766400420000,
   },
   {
     id: 'dm-seed-9',
     nickname: '溜溜椰受害者',
     avatarId: 'coconut',
-    text: '你没事吧你没事吧圣诞快乐吧！',
+    text: '你没事吧你没事吧椰诞快乐吧！',
     createdAt: 1766400480000,
   },
   {
@@ -303,7 +303,7 @@ export const QUICK_BLESSING_PRESETS: string[] = [
   '哦哦哦是椰汁糕大人',
   '期待下一次全球巡演',
   '期待和小马驹联动!!!',
-  '圣诞快乐！给群友们送一箱椰汁糕',
+  '椰诞快乐！给群友们送一箱椰汁糕',
   '三万孤单冲第一，2026 全员暴富！',
   '保佑我别抽到黑魂礼盒（双手合十）',
 ];

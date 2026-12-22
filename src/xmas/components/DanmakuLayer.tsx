@@ -29,7 +29,7 @@ export const DanmakuLayer: React.FC<DanmakuLayerProps> = ({ items, visible }) =>
   return (
     <div
       className="pointer-events-none absolute inset-x-0 top-6 bottom-12 z-30 overflow-hidden"
-      aria-label="圣诞祝福弹幕"
+      aria-label="椰诞祝福弹幕"
     >
       {lanes.map((laneItems, laneIdx) => {
         const cfg = LANE_CONFIGS[laneIdx];

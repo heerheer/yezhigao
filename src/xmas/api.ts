@@ -180,7 +180,7 @@ function delay(ms: number): Promise<void> {
 }
 
 /**
- * 圣诞活动统一数据服务层（Mock + 标准 REST 接口预留）
+ * 椰诞活动统一数据服务层（Mock + 标准 REST 接口预留）
  */
 export const XmasApiService = {
   async getState(): Promise<XmasEventState> {
@@ -229,7 +229,7 @@ export const XmasApiService = {
         return {
           ok: false,
           code: 'ALREADY_VOTED',
-          message: '这台设备已经投过圣诞唯一一票啦！',
+          message: '这台设备已经投过椰诞唯一一票啦！',
           state: latest,
         };
       }
@@ -303,7 +303,7 @@ export const XmasApiService = {
 
     if (!cleanedText) {
       const latest = await this.getState();
-      return { ok: false, message: '先写一句圣诞祝福吧！', state: latest };
+      return { ok: false, message: '先写一句椰诞祝福吧！', state: latest };
     }
 
     if (!XMAS_API_CONFIG.useMock) {

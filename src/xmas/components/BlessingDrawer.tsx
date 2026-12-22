@@ -38,7 +38,7 @@ export const BlessingDrawer: React.FC<BlessingDrawerProps> = ({
     e.preventDefault();
     const trimmed = text.trim();
     if (!trimmed) {
-      setError('先输入一句圣诞祝福，或者点下面热梗一键填入吧！');
+      setError('先输入一句椰诞祝福，或者点下面热梗一键填入吧！');
       return;
     }
     setError('');
@@ -71,10 +71,10 @@ export const BlessingDrawer: React.FC<BlessingDrawerProps> = ({
                 id="xmas-blessing-drawer-title"
                 className="text-lg font-black tracking-tight"
               >
-                发送圣诞祝福弹幕
+                发送椰诞祝福弹幕
               </h2>
               <p className="text-xs text-[#555555]">
-                提交后立即以高亮胶囊弹幕飘过圣诞树
+                提交后立即以高亮胶囊弹幕飘过椰诞树
               </p>
             </div>
             <button
@@ -158,7 +158,7 @@ export const BlessingDrawer: React.FC<BlessingDrawerProps> = ({
                 htmlFor="xmas-blessing-input"
                 className="text-xs font-black text-[#111111]"
               >
-                圣诞祝福弹幕
+                椰诞祝福弹幕
               </label>
               <span className="font-mono text-[11px] text-[#666666] tabular-nums">
                 {text.length}/36
@@ -173,7 +173,7 @@ export const BlessingDrawer: React.FC<BlessingDrawerProps> = ({
                 setText(e.target.value);
                 if (error) setError('');
               }}
-              placeholder="写下给椰汁糕或群友的圣诞祝福..."
+              placeholder="写下给椰汁糕或群友的椰诞祝福..."
               className="w-full rounded-xl border-2 border-[#111111] bg-white p-3 text-sm font-medium text-[#111111] placeholder:text-[#888888] resize-none focus:outline-none focus:bg-[#FFFDF0]"
             />
             {error && (
@@ -211,7 +211,7 @@ export const BlessingDrawer: React.FC<BlessingDrawerProps> = ({
             style={{ boxShadow: '4px 4px 0 #111111' }}
           >
             <Send className="w-4 h-4" />
-            <span>{submitting ? '正在装填弹幕...' : '发射弹幕上圣诞树！'}</span>
+            <span>{submitting ? '正在装填弹幕...' : '发射弹幕上椰诞树！'}</span>
           </button>
         </form>
       </div>

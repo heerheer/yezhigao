@@ -69,7 +69,7 @@ class XmasSoundEngine {
   }
 
   /**
-   * 8-bit 圣诞铃铛连音（投票成功）
+   * 8-bit 椰诞铃铛连音（投票成功）
    */
   playVoteSuccess(): void {
     const ctx = this.ensureContext();

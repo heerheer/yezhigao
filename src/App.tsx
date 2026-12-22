@@ -43,7 +43,7 @@ export default function App() {
   useEffect(() => {
     if (active) {
       document.body.classList.add('is-xmas-route');
-      document.title = '2026 圣诞树活动 · YEZHIGAO RECORDS® 椰汁糕唱片';
+      document.title = '2026 椰诞树活动 · YEZHIGAO RECORDS® 椰汁糕唱片';
     } else {
       document.body.classList.remove('is-xmas-route');
       if (window.location.pathname.replace(/\/+$/, '') !== '/2026') {

@@ -113,7 +113,7 @@ export const AlbumDetailModal: React.FC<AlbumDetailModalProps> = ({
               style={{ boxShadow: '3px 3px 0 #111111' }}
             >
               <Check className="w-4 h-4" />
-              <span>已投此专辑 · 去生成专属圣诞海报</span>
+              <span>已投此专辑 · 去生成专属椰诞海报</span>
             </button>
           )}
 

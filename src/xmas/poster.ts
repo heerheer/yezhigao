@@ -250,7 +250,7 @@ export async function renderXmasPosterPng(
 
   if (input.template === 'tree') {
     // =========================================================================
-    // TEMPLATE 1: 全景圣诞树榜单版
+    // TEMPLATE 1: 全景椰诞树榜单版
     // =========================================================================
     drawPixelSnowflake(ctx, 118, 286, 3.2);
     drawPixelSnowflake(ctx, 775, 250, 3.5);
@@ -260,10 +260,10 @@ export async function renderXmasPosterPng(
     ctx.fillStyle = '#111111';
     ctx.font = `700 24px ${fontBody}`;
     ctx.textAlign = 'center';
-    ctx.fillText('YEZHIGAO RECORDS® · 椰汁糕唱片 2026 圣诞限定', W / 2, 88);
+    ctx.fillText('YEZHIGAO RECORDS® · 椰汁糕唱片 2026 椰诞限定', W / 2, 88);
 
     ctx.font = `900 50px ${fontDisplay}`;
-    ctx.fillText('2026 TOP 10 专辑圣诞树', W / 2, 152);
+    ctx.fillText('2026 TOP 10 专辑椰诞树', W / 2, 152);
 
     ctx.fillStyle = '#555555';
     ctx.font = `700 22px ${fontBody}`;
@@ -442,8 +442,8 @@ export async function renderXmasPosterPng(
     const ribbonText = input.myBlessing
       ? `“${input.myBlessing.text}”  —— ${input.myBlessing.nickname}`
       : input.myVotedAlbum
-      ? `我已把圣诞唯一一票投给《${input.myVotedAlbum.shortTitle}》！`
-      : '“哦哦哦是椰汁糕大人 · 祝群友 2026 圣诞快乐！”';
+      ? `我已把椰诞唯一一票投给《${input.myVotedAlbum.shortTitle}》！`
+      : '“哦哦哦是椰汁糕大人 · 祝群友 2026 椰诞快乐！”';
 
     ctx.save();
     ctx.fillStyle = '#111111';
@@ -476,7 +476,7 @@ export async function renderXmasPosterPng(
     ctx.textAlign = 'left';
     ctx.fillStyle = '#111111';
     ctx.font = `900 32px ${fontBody}`;
-    ctx.fillText('扫码加入 2026 圣诞树', 332, 1172);
+    ctx.fillText('扫码加入 2026 椰诞树', 332, 1172);
 
     ctx.fillStyle = '#333333';
     ctx.font = `700 22px ${fontBody}`;
@@ -509,7 +509,7 @@ export async function renderXmasPosterPng(
 
     ctx.fillStyle = '#111111';
     ctx.font = `900 54px ${fontDisplay}`;
-    ctx.fillText('圣诞快乐 · 椰汁糕贺卡', W / 2, 162);
+    ctx.fillText('椰诞快乐 · 椰汁糕贺卡', W / 2, 162);
 
     // Big vinyl sleeve showcase (peeking vinyl disc on right)
     const sleeveSize = 440;
@@ -629,10 +629,10 @@ export async function renderXmasPosterPng(
     ctx.fillStyle = '#FF2E3B';
     ctx.font = `900 22px ${fontBody}`;
     ctx.textAlign = 'left';
-    ctx.fillText('MY XMAS BLESSING // 圣诞祝福', 102, 842);
+    ctx.fillText('MY XMAS BLESSING // 椰诞祝福', 102, 842);
 
     const blessingText =
-      input.myBlessing?.text || '哦哦哦是椰汁糕大人！祝群友 2026 圣诞快乐，远离黑魂礼盒！';
+      input.myBlessing?.text || '哦哦哦是椰汁糕大人！祝群友 2026 椰诞快乐，远离黑魂礼盒！';
     const sender = input.myBlessing?.nickname || '椰汁糕神秘群友';
 
     ctx.fillStyle = '#111111';
@@ -659,7 +659,7 @@ export async function renderXmasPosterPng(
     ctx.textAlign = 'left';
     ctx.fillStyle = '#111111';
     ctx.font = `900 32px ${fontBody}`;
-    ctx.fillText('微信扫码拆圣诞树', 344, 1164);
+    ctx.fillText('微信扫码拆椰诞树', 344, 1164);
 
     ctx.fillStyle = '#333333';
     ctx.font = `700 22px ${fontBody}`;

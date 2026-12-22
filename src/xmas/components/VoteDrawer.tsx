@@ -73,10 +73,10 @@ export const VoteDrawer: React.FC<VoteDrawerProps> = ({
                 id="xmas-vote-drawer-title"
                 className="text-lg font-black tracking-tight text-[#111111]"
               >
-                2026 圣诞树专辑投票榜
+                2026 椰诞树专辑投票榜
               </h2>
               <p className="mt-0.5 text-xs text-[#555555] tabular-nums">
-                16 张候选 · 前 10 名实时挂上圣诞树 · 共 {totalVotes} 票
+                16 张候选 · 前 10 名实时挂上椰诞树 · 共 {totalVotes} 票
               </p>
             </div>
             <button
@@ -257,7 +257,7 @@ export const VoteDrawer: React.FC<VoteDrawerProps> = ({
                 style={{ boxShadow: '2px 2px 0 #111111' }}
               >
                 <Sparkles className="w-4 h-4" />
-                <span>已投票 · 立刻生成圣诞分享海报</span>
+                <span>已投票 · 立刻生成椰诞分享海报</span>
               </button>
               {XMAS_API_CONFIG.useMock && (
                 <button
@@ -273,7 +273,7 @@ export const VoteDrawer: React.FC<VoteDrawerProps> = ({
             </>
           ) : (
             <p className="w-full text-center text-xs font-medium text-[#555555]">
-              免登录防刷规则：每台设备限投 1 票，投完实时刷新 Top 10 圣诞树
+              免登录防刷规则：每台设备限投 1 票，投完实时刷新 Top 10 椰诞树
             </p>
           )}
         </div>

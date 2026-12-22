@@ -61,8 +61,8 @@ export const GiftPileFloor: React.FC<GiftPileFloorProps> = ({
               key={box.id}
               type="button"
               onClick={() => handleGiftTap(box.id)}
-              aria-label="拆开圣诞礼盒彩蛋"
-              title="点我拆圣诞礼盒！"
+              aria-label="拆开椰诞礼盒彩蛋"
+              title="点我拆椰诞礼盒！"
               className={`absolute cursor-pointer transition-transform duration-150 hover:scale-108 hover:z-20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E3B] ${
                 isShaking ? 'xmas-gift-shaking z-30' : ''
               }`}
