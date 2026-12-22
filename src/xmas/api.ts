@@ -13,10 +13,9 @@ import type {
 
 /**
  * 后端接口开关配置
- * 后续完成真实后端服务时，将 useMock 改为 false 并配置 baseUrl 即可无缝切换
  */
 export const XMAS_API_CONFIG: XmasApiConfig = {
-  useMock: true,
+  useMock: false,
   baseUrl: '/api/xmas',
 };
 
@@ -245,8 +244,17 @@ export const XmasApiService = {
       voter.votedAlbumId = payload.albumId;
       voter.votedAt = Date.now();
       saveVoterRecord(voter);
+      const voteResult = (await res.json()) as {
+        previousRank?: number;
+        newRank?: number;
+      };
       const latest = await this.getState();
-      return { ok: true, state: latest };
+      return {
+        ok: true,
+        state: latest,
+        previousRank: voteResult.previousRank,
+        newRank: voteResult.newRank,
+      };
     }
 
     await delay(180);
